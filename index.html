@@ -100,11 +100,12 @@ p{margin:0 0 1em}a{color:inherit}img,video{max-width:100%;display:block}
 .next .cal b{font:800 26px Unbounded,sans-serif}.next .cal small{font-size:12px;text-transform:lowercase}
 .next h3{font-size:17px}.next p{margin:2px 0 0;font-size:14px;color:#f6e7cfbf}
 .next a{font-weight:700;font-size:14px;white-space:nowrap}
+video::-webkit-media-controls,video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
 .vctl{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:0;background:#000a;color:#fff;font:700 15px "DM Sans";cursor:pointer}
 @media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .vid{aspect-ratio:4/5;max-height:none}.next{grid-template-columns:auto minmax(0,1fr)}.next a{grid-column:2}}
 </style>
 <div class="band dark hero"><div class="wrap">
-  <div class="media vid"><video id="v-hero" poster="video/vinil.jpg" autoplay muted loop playsinline preload="auto" aria-label="Café de filtro a ser servido no carrinho Dio's, com um vinil a rodar"></video><button class="vctl" type="button" data-toggle="v-hero" aria-label="Pausar vídeo">❚❚</button></div>
+  <div class="media vid"><video id="v-hero" src="video/vinil.mp4" poster="video/vinil.jpg" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" aria-label="Café de filtro a ser servido no carrinho Dio's, com um vinil a rodar"></video><button class="vctl" type="button" data-toggle="v-hero" aria-label="Pausar vídeo">❚❚</button></div>
   <div>
     <p class="eyebrow" id="t-kick"></p>
     <h1 id="t-tit"></h1>
@@ -451,7 +452,13 @@ const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 /* ---------- textos ---------- */
 const ann=$('#ann');if(C.aviso&&C.aviso.texto){ann.textContent=C.aviso.texto;ann.hidden=false}
 $('#t-kick').textContent=C.topo.kick||'';$('#t-tit').textContent=C.topo.titulo||'';$('#t-txt').textContent=C.topo.texto||'';
-const vh=$('#v-hero');vh.poster=src(C.topo.video&&C.topo.video.poster)||vh.poster;vh.src=src(C.topo.video);
+const vh=$('#v-hero');{const ps=src(C.topo.video&&C.topo.video.poster),vs=src(C.topo.video);if(ps&&!vh.poster.endsWith(ps))vh.poster=ps;if(vs&&!vh.src.endsWith(vs))vh.src=vs;}
+vh.muted=true;vh.defaultMuted=true;vh.playsInline=true;vh.setAttribute('muted','');
+let heroUser=false;const heroPlay=()=>{if(heroUser||vh.closest('.view').hidden)return;vh.muted=true;const p=vh.play();p&&p.catch(()=>{})};
+['touchstart','pointerdown','scroll','keydown'].forEach(ev=>addEventListener(ev,heroPlay,{passive:true}));
+vh.addEventListener('loadeddata',heroPlay);vh.addEventListener('canplay',heroPlay);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)heroPlay()});
+heroPlay();
 $('#mk-txt').textContent=C.mercado.texto||'';const vm=$('#v-mk');vm.poster=src(C.mercado.video&&C.mercado.video.poster);vm.src=src(C.mercado.video);
 $('#perk-ent').textContent='Portugal continental. Portes grátis a partir de '+eur(GRATIS)+'.';
 $('#faq-ent').textContent=`Portugal continental. Enviamos ${PRAZO}. Portes ${eur(PORTES)}, grátis a partir de ${eur(GRATIS)}.`;
@@ -471,16 +478,17 @@ $('#next').innerHTML=n0?`<div class="cal"><b>${n0.d.getDate()}</b><small>${esc(n
 /* ---------- abas ---------- */
 const VIEWS=['inicio','loja','carta','mercado','historia','coldbrew'];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const sync=()=>$$('video').forEach(v=>{const vis=!v.closest('.view').hidden;if(!vis||reduce)v.pause();else if(v.dataset.inview==='1'||v.id==='v-hero')v.play().catch(()=>{})});
+const sync=()=>$$('video').forEach(v=>{const vis=!v.closest('.view').hidden;const h=v.id==='v-hero';if(!vis||(reduce&&!h))v.pause();else if(h){if(!heroUser)v.play().catch(()=>{})}else if(v.dataset.inview==='1')v.play().catch(()=>{})});
 const route=()=>{const h=location.hash.slice(1);const v=VIEWS.find(x=>h===x||h.startsWith(x+'-'))||'inicio';
   $$('.view').forEach(s=>s.hidden=s.dataset.view!==v);
   $$('.tabs a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   const t=h&&h!==v?document.getElementById(h):null;t?t.scrollIntoView():window.scrollTo(0,0);
   const cur=$('.tabs a[aria-current]');document.title=v==='inicio'||!cur?"Dio's Coffee · Café de especialidade em Cascais":cur.textContent+" · Dio's Coffee";sync()};
 window.addEventListener('hashchange',route);
-const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;v.dataset.inview=e.isIntersecting?'1':'0';if(e.isIntersecting&&!reduce&&!v.closest('.view').hidden){if(v.preload==='none')v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.25});
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;v.dataset.inview=e.isIntersecting?'1':'0';const h=v.id==='v-hero';if(h&&heroUser)return;if(e.isIntersecting&&(!reduce||h)&&!v.closest('.view').hidden){if(v.preload==='none')v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.25});
 $$('video').forEach(v=>io.observe(v));
-$$('[data-toggle]').forEach(b=>b.addEventListener('click',()=>{const v=document.getElementById(b.dataset.toggle);if(v.paused){v.play().catch(()=>{});b.textContent='❚❚';b.setAttribute('aria-label','Pausar vídeo')}else{v.pause();b.textContent='▶';b.setAttribute('aria-label','Reproduzir vídeo')}}));
+$$('[data-toggle]').forEach(b=>{const v=document.getElementById(b.dataset.toggle);const lab=()=>{b.textContent=v.paused?'▶':'❚❚';b.setAttribute('aria-label',v.paused?'Reproduzir vídeo':'Pausar vídeo')};v.addEventListener('play',lab);v.addEventListener('pause',lab);lab();
+ b.addEventListener('click',e=>{e.stopPropagation();if(v.paused){if(v.id==='v-hero')heroUser=false;v.play().catch(()=>{})}else{if(v.id==='v-hero')heroUser=true;v.pause()}})});
 
 /* ---------- produtos ---------- */
 const MET={filtro:'Para filtro',expresso:'Para expresso',ambos:'Filtro e expresso'};
