@@ -822,7 +822,7 @@ const pagar=async(metodo)=>{
   const body={acao:'criar',itens:cart.map(it=>({id:it.id,nome:it.nome,q:it.q,s:it.s,m:it.m})),email:val('email'),telemovel:val('tel'),nome:envio?val('nome'):val('nome2'),nota:val('nota'),
     modo:envio?'envio':rec(),morada:val('morada'),cp:val('cp').replace(' ','-'),localidade:val('loc'),sabado:$('#f-sab').value,dia:$('#f-dia').value};
   try{
-    const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:CMS.key},body:JSON.stringify(body)});
+    const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:CMS.key},body:JSON.stringify(body)}).catch(()=>{throw new Error(/claudeusercontent|claude\.ai/.test(location.host)?'Esta pré-visualização não liga ao servidor. Abra o site em dioscoffee.pt para comprar.':'Sem ligação. Confirme a internet e tente de novo.')});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.pagar)throw new Error(j.erro||'O pagamento não abriu. Tente de novo.');
     try{localStorage.setItem('dios-ultima',j.ref)}catch(e){}
@@ -838,7 +838,7 @@ if(matchMedia('(max-width:900px)').matches)$('#cks').open=false;
 /* ---------- conta do cliente ---------- */
 let TOK='';try{TOK=localStorage.getItem('dios-conta')||''}catch(e){}
 let PERFIL=null;
-const api=async b=>{const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:CMS.key},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.erro||'Sem ligação. Tente de novo.'),{status:r.status});return j};
+const api=async b=>{const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:CMS.key},body:JSON.stringify(b)}).catch(()=>{throw new Error(/claudeusercontent|claude\.ai/.test(location.host)?'Esta pré-visualização não liga ao servidor. Abra o site em dioscoffee.pt para criar conta e comprar.':'Sem ligação. Confirme a internet e tente de novo.')});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.erro||'Sem ligação. Tente de novo.'),{status:r.status});return j};
 const setTok=t=>{TOK=t||'';try{t?localStorage.setItem('dios-conta',t):localStorage.removeItem('dios-conta')}catch(e){}};
 const EST={pago:'Pago',enviado:'Enviado',entregue:'Entregue',cancelado:'Cancelado',falhou:'Não pago'};
 const preencher=p=>{if(!p)return;const set=(sel,v,k)=>{const el=$(sel);if(v&&!el.value){el.value=v;if(k){CK[k]=v}}};
