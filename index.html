@@ -429,23 +429,62 @@ video::-webkit-media-controls,video::-webkit-media-controls-start-playback-butto
 .encs small{color:var(--mute);grid-column:1/-1;font-size:14px}
 .encs .st{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:#e9d6b8;align-self:start;white-space:nowrap}
 .encs .st.pago{background:#d9ecd9;color:#2d6a3e}
+.acc .pn h2{font-size:20px;margin:6px 0 8px}
+.acc .links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 18px;margin:14px 0 0;font-size:15px}
+.acc .chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:6px 0 12px;cursor:pointer}
+.acc .chk input{width:20px;height:20px;accent-color:var(--rust);flex:none;margin-top:2px}
+.fld.pw input{padding-right:84px}
+.fld .eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--rust);font:700 14px "DM Sans";padding:8px;cursor:pointer}
+.acc .tabs2{margin-bottom:18px}
 .acc .codebox{font:800 26px Unbounded,sans-serif;letter-spacing:.3em;text-align:center}
 </style>
 <div class="band paper acc"><div class="wrap">
   <h1 id="acc-t">A minha conta</h1>
   <div id="acc-out">
-    <p class="lead" style="margin-top:12px">Crie a sua conta ou entre só com o seu email. Enviamos um código, sem palavras passe. Fica com as encomendas guardadas e os dados preenchidos para a próxima.</p>
+    <p class="lead" style="margin-top:12px">Guarde as suas encomendas e os seus dados para comprar mais depressa da próxima vez.</p>
     <div class="card2">
-      <div id="acc-s1">
-        <div class="fld"><input id="a-email" type="email" autocomplete="email" inputmode="email" placeholder=" "><label for="a-email">Email</label></div>
-        <button type="button" class="btn red" id="a-send" style="width:100%">Enviar código</button>
+      <div class="tabs2" role="tablist" aria-label="Entrar ou criar conta" id="acc-tabs">
+        <label><input type="radio" name="acct" value="login" checked>Entrar</label>
+        <label><input type="radio" name="acct" value="reg">Criar conta</label>
       </div>
-      <div id="acc-s2" hidden>
+      <form id="pn-login" class="pn" novalidate>
+        <div class="fld"><input id="l-email" type="email" autocomplete="username" inputmode="email" placeholder=" " required><label for="l-email">Email</label></div>
+        <div class="fld pw"><input id="l-senha" type="password" autocomplete="current-password" placeholder=" " required><label for="l-senha">Palavra passe</label><button type="button" class="eye" data-eye="l-senha" aria-label="Mostrar palavra passe">Mostrar</button></div>
+        <button type="submit" class="btn red" style="width:100%">Entrar</button>
+        <p class="links"><a href="#conta" data-pn="rec">Esqueci a palavra passe</a><a href="#conta" data-pn="cod">Entrar com um código por email</a></p>
+      </form>
+      <form id="pn-reg" class="pn" hidden novalidate>
+        <div class="fld"><input id="r-nome" type="text" autocomplete="name" placeholder=" " required><label for="r-nome">Nome e apelido</label></div>
+        <div class="fld"><input id="r-email" type="email" autocomplete="email" inputmode="email" placeholder=" " required><label for="r-email">Email</label></div>
+        <div class="fld"><input id="r-tel" type="tel" autocomplete="tel" placeholder=" "><label for="r-tel">Telemóvel (opcional)</label></div>
+        <div class="fld pw"><input id="r-senha" type="password" autocomplete="new-password" minlength="8" placeholder=" " required><label for="r-senha">Palavra passe (mínimo 8 caracteres)</label><button type="button" class="eye" data-eye="r-senha" aria-label="Mostrar palavra passe">Mostrar</button></div>
+        <label class="chk"><input type="checkbox" id="r-aceito"><span>Li e aceito a <a href="#privacidade">política de privacidade</a>.</span></label>
+        <label class="chk"><input type="checkbox" id="r-mkt"><span>Quero receber novidades e os novos cafés por email.</span></label>
+        <button type="submit" class="btn red" style="width:100%">Criar conta</button>
+        <p class="fine" style="margin-top:10px">Enviamos um código para confirmar o seu email.</p>
+      </form>
+      <form id="pn-rec" class="pn" hidden novalidate>
+        <h2>Recuperar a palavra passe</h2>
+        <p class="fine">Escreva o email da sua conta. Enviamos um código para escolher uma palavra passe nova.</p>
+        <div class="fld"><input id="v-email" type="email" autocomplete="email" inputmode="email" placeholder=" " required><label for="v-email">Email</label></div>
+        <button type="submit" class="btn red" style="width:100%">Enviar código</button>
+        <p class="links"><a href="#conta" data-pn="login">Voltar a entrar</a></p>
+      </form>
+      <form id="pn-cod" class="pn" hidden novalidate>
+        <h2>Entrar com um código</h2>
+        <p class="fine">Sem palavra passe: enviamos um código para o seu email.</p>
+        <div class="fld"><input id="a-email" type="email" autocomplete="email" inputmode="email" placeholder=" " required><label for="a-email">Email</label></div>
+        <button type="submit" class="btn red" style="width:100%">Enviar código</button>
+        <p class="links"><a href="#conta" data-pn="login">Voltar a entrar com palavra passe</a></p>
+      </form>
+      <form id="pn-code" class="pn" hidden novalidate>
+        <h2 id="code-t">Confirme o código</h2>
         <p>Enviámos um código de 6 números para <b id="a-mail2"></b>. Veja também o spam.</p>
         <div class="fld"><input id="a-code" class="codebox" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder=" "><label for="a-code">Código</label></div>
-        <button type="button" class="btn red" id="a-enter" style="width:100%">Entrar</button>
-        <p class="fine" style="margin-top:12px"><a href="#conta" id="a-back">Usar outro email</a></p>
-      </div>
+        <div class="fld pw" id="nova-wrap" hidden><input id="a-nova" type="password" autocomplete="new-password" minlength="8" placeholder=" "><label for="a-nova">Palavra passe nova (mínimo 8 caracteres)</label><button type="button" class="eye" data-eye="a-nova" aria-label="Mostrar palavra passe">Mostrar</button></div>
+        <button type="submit" class="btn red" style="width:100%" id="a-enter">Confirmar</button>
+        <p class="links"><a href="#conta" id="a-resend">Reenviar código</a><a href="#conta" data-pn="login">Voltar</a></p>
+      </form>
       <p class="err" id="a-err" role="alert"></p>
     </div>
   </div>
@@ -464,11 +503,34 @@ video::-webkit-media-controls,video::-webkit-media-controls-start-playback-butto
         <div class="fld"><input id="p-cp" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="8" placeholder=" "><label for="p-cp">Código postal</label></div>
         <div class="fld"><input id="p-loc" type="text" autocomplete="address-level2" placeholder=" "><label for="p-loc">Localidade</label></div>
       </div>
+      <label class="chk"><input type="checkbox" id="p-mkt"><span>Quero receber novidades e os novos cafés por email.</span></label>
       <button type="button" class="btn red" id="p-save">Guardar dados</button>
       <p class="ok2" id="p-ok" aria-live="polite"></p>
     </div>
+    <div class="card2">
+      <h2 id="pw-t">Palavra passe</h2>
+      <div class="fld pw" id="pw-atual-w"><input id="pw-atual" type="password" autocomplete="current-password" placeholder=" "><label for="pw-atual">Palavra passe atual</label><button type="button" class="eye" data-eye="pw-atual" aria-label="Mostrar palavra passe">Mostrar</button></div>
+      <div class="fld pw"><input id="pw-nova" type="password" autocomplete="new-password" minlength="8" placeholder=" "><label for="pw-nova">Palavra passe nova (mínimo 8 caracteres)</label><button type="button" class="eye" data-eye="pw-nova" aria-label="Mostrar palavra passe">Mostrar</button></div>
+      <button type="button" class="btn red" id="pw-save">Guardar palavra passe</button>
+      <p class="ok2" id="pw-ok" aria-live="polite"></p>
+    </div>
     <p style="margin-top:20px"><a href="#conta" id="a-out">Sair da conta</a></p>
   </div>
+</div></div>
+</section>
+
+<!-- ================= PRIVACIDADE ================= -->
+<section class="view" data-view="privacidade" hidden>
+<div class="band paper"><div class="wrap" style="max-width:760px">
+  <h1>Política de privacidade</h1>
+  <p class="lead" style="margin-top:14px">A Dio's Coffee trata os seus dados só para vender e entregar o seu café.</p>
+  <h2 style="font-size:22px;margin:28px 0 8px">Que dados guardamos</h2>
+  <p>Nome, email, telemóvel e, quando pede envio, a morada. Guardamos também as encomendas que fez. Os pagamentos são feitos pela SumUp e nós nunca vemos nem guardamos os dados do seu cartão.</p>
+  <h2 style="font-size:22px;margin:28px 0 8px">Para que usamos</h2>
+  <p>Para preparar e entregar as encomendas, enviar a confirmação e falar consigo sobre o pedido. Só enviamos novidades se escolher recebê-las, e pode deixar de as receber quando quiser na sua conta.</p>
+  <h2 style="font-size:22px;margin:28px 0 8px">Os seus direitos</h2>
+  <p>Pode ver e corrigir os seus dados na sua conta. Para apagar a conta ou pedir uma cópia dos seus dados, escreva para dioscoffeept@gmail.com e tratamos do pedido.</p>
+  <p class="fine">Responsável: Dio's Coffee, Cascais.</p>
 </div></div>
 </section>
 
@@ -610,7 +672,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid #f6e7cf26;padding-top:16px;di
   <svg class="lg" viewBox="0 0 1145 599" aria-label="Dio's Coffee"><use href="#logo"/></svg>
   <ul><li><a href="#loja">Loja</a></li><li><a href="#carta">Carta</a></li><li><a href="#mercado">Mercado da Vila</a></li><li><a href="#historia">História</a></li><li>Instagram <a href="https://instagram.com/dioscoffeee" target="_blank" rel="noopener">@dioscoffeee</a></li><li>WhatsApp <a class="nowrap" href="https://wa.me/351931998513" target="_blank" rel="noopener">931 998 513</a></li></ul>
   <a class="btn cream" href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener">Livro de Reclamações</a>
-  <div class="fine"><span>© <span id="yr">2026</span> Dio's Coffee · Cascais</span><span><a href="https://diostock.pt/gestao/?site=dios">Área de gestão</a> · Site por Dio'Stock</span></div>
+  <div class="fine"><span>© <span id="yr">2026</span> Dio's Coffee · Cascais · <a href="#privacidade">Privacidade</a> · <a href="#conta">A minha conta</a></span><span><a href="https://diostock.pt/gestao/?site=dios">Área de gestão</a> · Site por Dio'Stock</span></div>
 </div></footer>
 
 <script>
@@ -662,7 +724,7 @@ const n0=SAB[0];
 $('#next').innerHTML=n0?`<div class="cal"><b>${n0.d.getDate()}</b><small>${esc(n0.d.toLocaleDateString('pt-PT',{month:'short'}).replace('.',''))}</small></div><div><h3>Próximo sábado no Mercado da Vila</h3><p>${esc(cap(longo(n0.d)))}${n0.horario?' · '+esc(n0.horario):''}</p></div><a href="#mercado">Como chegar →</a>`:`<div><h3>Próximas datas em breve</h3><p>Veja o Instagram para saber onde estamos.</p></div>`;
 
 /* ---------- abas ---------- */
-const VIEWS=['inicio','loja','carta','mercado','historia','coldbrew','checkout','obrigado','conta'];
+const VIEWS=['inicio','loja','carta','mercado','historia','coldbrew','checkout','obrigado','conta','privacidade'];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sync=()=>$$('video').forEach(v=>{const vis=!v.closest('.view').hidden;const h=v.id==='v-hero';if(!vis||(reduce&&!h))v.pause();else if(h){if(!heroUser)v.play().catch(()=>{})}else if(v.dataset.inview==='1')v.play().catch(()=>{})});
 const route=()=>{const h=location.hash.slice(1);const v=VIEWS.find(x=>h===x||h.startsWith(x+'-'))||'inicio';
@@ -785,25 +847,38 @@ const contaPinta=j=>{PERFIL=j.perfil||{};const p=PERFIL;
   $('#acctlbl').textContent=(p.nome||'').split(' ')[0]||'Conta';$('#ck-login').hidden=true;
   $('#acc-out').hidden=true;$('#acc-in').hidden=false;
   $('#acc-hi').textContent=`Olá${p.nome?', '+p.nome.split(' ')[0]:''}! Entrou como ${p.email}.`;
-  $('#p-nome').value=p.nome||'';$('#p-tel').value=p.telemovel||'';$('#p-morada').value=p.morada||'';$('#p-cp').value=(p.cp||'').replace('-',' ');$('#p-loc').value=p.localidade||'';
+  $('#p-nome').value=p.nome||'';$('#p-tel').value=p.telemovel||'';$('#p-morada').value=p.morada||'';$('#p-cp').value=(p.cp||'').replace('-',' ');$('#p-loc').value=p.localidade||'';$('#p-mkt').checked=!!p.marketing;$('#pw-atual-w').hidden=!p.tem_senha;$('#pw-t').textContent=p.tem_senha?'Alterar a palavra passe':'Criar uma palavra passe';
   const E2=j.encomendas||[];
   $('#acc-encs').innerHTML=E2.length?E2.map(e=>`<li><b>${esc(e.ref)}</b><span class="st ${esc(e.estado)}">${esc(EST[e.estado]||e.estado)}</span><span>${esc(new Date(e.data).toLocaleDateString('pt-PT',{day:'numeric',month:'long',year:'numeric'}))} · ${eur(e.total)}</span><small>${esc(e.itens.join(', '))}<br>${esc(e.onde)}</small></li>`).join(''):'<li><span>Ainda não tem encomendas.</span><small><a href="#loja">Ir à loja</a></small></li>';
   preencher(p)};
 const contaCarregar=async()=>{if(!TOK)return;try{contaPinta(await api({acao:'conta',token:TOK}))}catch(e){if(e.status===401){setTok('');$('#acctlbl').textContent='Entrar'}}};
-const contaVer=()=>{if(TOK){$('#acc-out').hidden=true;$('#acc-in').hidden=!PERFIL;contaCarregar()}else{$('#acc-out').hidden=false;$('#acc-in').hidden=true;$('#a-email').value=$('#a-email').value||$('#c-email').value}};
-let mailPend='';
-$('#a-send').addEventListener('click',async()=>{const b=$('#a-send'),em=$('#a-email').value.trim().toLowerCase();$('#a-err').textContent='';
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('#a-err').textContent='Escreva o seu email.';return}
-  b.setAttribute('aria-disabled','true');b.textContent='A enviar…';
-  try{await api({acao:'codigo',email:em});mailPend=em;$('#a-mail2').textContent=em;$('#acc-s1').hidden=true;$('#acc-s2').hidden=false;setTimeout(()=>$('#a-code').focus(),50)}catch(e){$('#a-err').textContent=e.message}
-  b.removeAttribute('aria-disabled');b.textContent='Enviar código'});
-$('#a-enter').addEventListener('click',async()=>{const b=$('#a-enter');$('#a-err').textContent='';b.setAttribute('aria-disabled','true');
-  try{const j=await api({acao:'entrar',email:mailPend,codigo:$('#a-code').value});setTok(j.token);$('#a-code').value='';$('#acc-s1').hidden=false;$('#acc-s2').hidden=true;await contaCarregar();if(cart.length)$('#acc-hi').innerHTML+=' <a href="#checkout">Voltar ao carrinho</a>'}catch(e){$('#a-err').textContent=e.message}
-  b.removeAttribute('aria-disabled')});
-$('#a-code').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);if(e.target.value.length===6)$('#a-enter').click()});
-$('#a-back').addEventListener('click',e=>{e.preventDefault();$('#acc-s1').hidden=false;$('#acc-s2').hidden=true;$('#a-err').textContent=''});
+const contaVer=()=>{if(TOK){$('#acc-out').hidden=true;$('#acc-in').hidden=!PERFIL;contaCarregar()}else{$('#acc-out').hidden=false;$('#acc-in').hidden=true;$('#l-email').value=$('#l-email').value||$('#c-email').value;if(!$('#pn-code').hidden||!$('#pn-rec').hidden||!$('#pn-cod').hidden)return;mostrar($('input[name=acct]:checked').value)}};
+let mailPend='',motivo='entrar',regDados=null;
+const aErr=m=>{$('#a-err').textContent=m||''};
+const mostrar=pn=>{['login','reg','rec','cod','code'].forEach(x=>$('#pn-'+x).hidden=x!==pn);$('#acc-tabs').hidden=!['login','reg'].includes(pn);if(['login','reg'].includes(pn)){const r=$(`input[name=acct][value="${pn}"]`);if(r)r.checked=true}aErr('')};
+$$('input[name=acct]').forEach(r=>r.addEventListener('change',()=>mostrar(r.value)));
+$$('[data-pn]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const pn=a.dataset.pn;const em=$('#l-email').value||$('#r-email').value;if(pn==='rec')$('#v-email').value=$('#v-email').value||em;if(pn==='cod')$('#a-email').value=$('#a-email').value||em;mostrar(pn)}));
+$$('[data-eye]').forEach(b=>b.addEventListener('click',()=>{const i=document.getElementById(b.dataset.eye);const v=i.type==='password';i.type=v?'text':'password';b.textContent=v?'Esconder':'Mostrar';b.setAttribute('aria-label',v?'Esconder palavra passe':'Mostrar palavra passe')}));
+const okMail=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+const ocupado=async(form,fn)=>{const b=form.querySelector('button[type=submit]');const t=b.textContent;b.setAttribute('aria-disabled','true');b.textContent='Um momento…';aErr('');try{await fn()}catch(e){aErr(e.message)}b.removeAttribute('aria-disabled');b.textContent=t};
+const entrou=async tok=>{setTok(tok);['#l-senha','#r-senha','#a-code','#a-nova'].forEach(x=>$(x).value='');mostrar('login');await contaCarregar();if(cart.length)$('#acc-hi').innerHTML+=' <a href="#checkout">Voltar ao carrinho</a>'};
+const pedirCodigo=async(em,m,extra)=>{await api({acao:'codigo',email:em,motivo:m,...(extra||{})});mailPend=em;motivo=m;$('#a-mail2').textContent=em;
+  $('#code-t').textContent=m==='registo'?'Confirme o seu email':m==='recuperar'?'Escolha uma palavra passe nova':'Entrar com o código';
+  $('#nova-wrap').hidden=m!=='recuperar';$('#a-enter').textContent=m==='recuperar'?'Guardar e entrar':m==='registo'?'Confirmar e criar conta':'Entrar';mostrar('code');setTimeout(()=>$('#a-code').focus(),50)};
+$('#pn-login').addEventListener('submit',e=>{e.preventDefault();const f=e.target;ocupado(f,async()=>{const em=$('#l-email').value.trim().toLowerCase(),pw=$('#l-senha').value;if(!okMail(em))throw new Error('Escreva o seu email.');if(!pw)throw new Error('Escreva a palavra passe.');const j=await api({acao:'login',email:em,senha:pw});await entrou(j.token)})});
+$('#pn-reg').addEventListener('submit',e=>{e.preventDefault();const f=e.target;ocupado(f,async()=>{const nome=$('#r-nome').value.trim(),em=$('#r-email').value.trim().toLowerCase(),pw=$('#r-senha').value;
+  if(nome.length<2)throw new Error('Escreva o seu nome.');if(!okMail(em))throw new Error('Escreva um email válido.');if(pw.length<8)throw new Error('A palavra passe precisa de pelo menos 8 caracteres.');if(!$('#r-aceito').checked)throw new Error('Para criar conta tem de aceitar a política de privacidade.');
+  regDados={nome,telemovel:$('#r-tel').value.trim(),senha:pw,aceito:true,marketing:$('#r-mkt').checked};await pedirCodigo(em,'registo',regDados)})});
+$('#pn-rec').addEventListener('submit',e=>{e.preventDefault();ocupado(e.target,async()=>{const em=$('#v-email').value.trim().toLowerCase();if(!okMail(em))throw new Error('Escreva o seu email.');await pedirCodigo(em,'recuperar')})});
+$('#pn-cod').addEventListener('submit',e=>{e.preventDefault();ocupado(e.target,async()=>{const em=$('#a-email').value.trim().toLowerCase();if(!okMail(em))throw new Error('Escreva o seu email.');await pedirCodigo(em,'entrar')})});
+$('#pn-code').addEventListener('submit',e=>{e.preventDefault();ocupado(e.target,async()=>{const b={acao:'entrar',email:mailPend,codigo:$('#a-code').value};if(motivo==='recuperar'){const n=$('#a-nova').value;if(n.length<8)throw new Error('A palavra passe nova precisa de pelo menos 8 caracteres.');b.senha_nova=n}const j=await api(b);await entrou(j.token)})});
+$('#a-code').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);if(e.target.value.length===6&&motivo!=='recuperar')$('#pn-code').requestSubmit()});
+$('#a-resend').addEventListener('click',async e=>{e.preventDefault();aErr('');try{await pedirCodigo(mailPend,motivo,motivo==='registo'?regDados:null);aErr('Enviámos um código novo.')}catch(er){aErr(er.message)}});
+$('#pw-save').addEventListener('click',async()=>{$('#pw-ok').textContent='';const n=$('#pw-nova').value;if(n.length<8){$('#pw-ok').textContent='A palavra passe nova precisa de pelo menos 8 caracteres.';return}
+  try{contaPinta(await api({acao:'perfil',token:TOK,...perfilBody(),senha_atual:$('#pw-atual').value,senha_nova:n}));$('#pw-atual').value=$('#pw-nova').value='';$('#pw-ok').textContent='Palavra passe guardada.'}catch(e){$('#pw-ok').textContent=e.message}});
 $('#p-cp').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,7);e.target.value=d.length>4?d.slice(0,4)+' '+d.slice(4):d});
-$('#p-save').addEventListener('click',async()=>{$('#p-ok').textContent='';try{contaPinta(await api({acao:'perfil',token:TOK,nome:$('#p-nome').value,telemovel:$('#p-tel').value,morada:$('#p-morada').value,cp:$('#p-cp').value.replace(' ','-'),localidade:$('#p-loc').value}));$('#p-ok').textContent='Dados guardados.'}catch(e){$('#p-ok').textContent=e.message}});
+const perfilBody=()=>({nome:$('#p-nome').value,telemovel:$('#p-tel').value,morada:$('#p-morada').value,cp:$('#p-cp').value.replace(' ','-'),localidade:$('#p-loc').value,marketing:$('#p-mkt').checked});
+$('#p-save').addEventListener('click',async()=>{$('#p-ok').textContent='';try{contaPinta(await api({acao:'perfil',token:TOK,...perfilBody()}));$('#p-ok').textContent='Dados guardados.'}catch(e){$('#p-ok').textContent=e.message}});
 $('#a-out').addEventListener('click',async e=>{e.preventDefault();try{await api({acao:'sair',token:TOK})}catch(_){}setTok('');PERFIL=null;$('#acctlbl').textContent='Entrar';$('#ck-login').hidden=false;contaVer()});
 contaCarregar();
 /* página depois do pagamento */
