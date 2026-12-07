@@ -391,7 +391,7 @@ video::-webkit-media-controls,video::-webkit-media-controls-start-playback-butto
         <label><input type="radio" name="rec" value="mercado" checked><span class="tx">Mercado da Vila, Cascais<small>Ao sábado, na banca da Dio's</small></span><span class="pr">Grátis</span></label>
         <div class="more" id="more-mercado"><div class="fld"><select id="f-sab"></select><label for="f-sab">Sábado</label></div></div>
         <label><input type="radio" name="rec" value="cascais"><span class="tx">Cascais<small id="cas-small"></small></span><span class="pr">Grátis</span></label>
-        <div class="more" id="more-cascais" hidden><div class="fld"><input type="date" id="f-dia"><label for="f-dia">Dia</label></div></div>
+        <div class="more" id="more-cascais" hidden><div class="fld"><input type="date" id="f-dia"><label for="f-dia">Dia para levantar</label></div><p class="fine" id="dia-msg" style="margin:8px 0 0" aria-live="polite"></p></div>
       </div>
     </div>
 
@@ -777,7 +777,11 @@ const ent=()=>$('input[name=ent]:checked').value, rec=()=>$('input[name=rec]:che
 const portesDe=sub=>ent()==='envio'&&cart.length?(GRATIS>0&&sub>=GRATIS?0:PORTES):0;
 $('#f-sab').innerHTML=SAB.length?SAB.map(s=>`<option value="${esc(String(s.data).slice(0,10))}">${s.d.getDate()} de ${esc(s.d.toLocaleDateString('pt-PT',{month:'long'}))}${s.horario?' · '+esc(s.horario):''}</option>`).join(''):'<option value="">Sem sábados confirmados</option>';
 $('#f-dia').min=iso(MINCAS);
-$('#cas-small').textContent=`Local e hora a combinar. Primeiro dia possível: ${longo(MINCAS)}`;
+$('#cas-small').textContent=`Preparamos com ${CASD} dias de antecedência. Primeiro dia: ${longo(MINCAS)}`;
+const diaMsg=()=>{$('#dia-msg').textContent=`Precisamos de ${CASD} dias para preparar. Pode escolher a partir de ${longo(MINCAS)}.`};
+const diaOk=()=>{const el=$('#f-dia');if(el.value&&el.value<iso(MINCAS)){el.value=iso(MINCAS);diaMsg();$('#dia-msg').textContent='Esse dia é cedo demais. '+$('#dia-msg').textContent}else diaMsg()};
+$('#f-dia').addEventListener('change',diaOk);$('#f-dia').addEventListener('blur',diaOk);
+$$('input[name=rec]').forEach(r=>r.addEventListener('change',()=>{if(rec()==='cascais'&&!$('#f-dia').value){$('#f-dia').value=iso(MINCAS)}diaMsg()}));
 $('#ck-prazo').textContent=`Enviamos ${PRAZO}. Portes ${eur(PORTES)}, grátis a partir de ${eur(GRATIS)}.`;
 const render=()=>{
   let c=0;const sub=subt();
