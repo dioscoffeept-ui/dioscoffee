@@ -176,7 +176,7 @@ video::-webkit-media-controls,video::-webkit-media-controls-start-playback-butto
 @media(max-width:860px){.sats .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="band paper sats"><div class="wrap">
-  <div><p class="eyebrow">Mercado da Vila · Cascais</p><h2>Próximos sábados</h2><p class="lead" style="margin:16px 0 24px">Os dias variam. Estas são as datas confirmadas; reserve o seu café para levantar num deles.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn red" href="#loja">Reservar café</a><a class="btn" href="#mercado">Como chegar</a></div></div>
+  <div><p class="eyebrow">Mercado da Vila · Cascais</p><h2>Próximos sábados</h2><p class="lead" style="margin:16px 0 24px">Os dias variam. Estas são as datas confirmadas. Reserve o seu café para levantar num deles.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn red" href="#loja">Reservar café</a><a class="btn" href="#mercado">Como chegar</a></div></div>
   <ul class="satlist" id="satlist"></ul>
 </div></div>
 </section>
@@ -184,11 +184,6 @@ video::-webkit-media-controls,video::-webkit-media-controls-start-playback-butto
 <!-- ================= LOJA ================= -->
 <section class="view" data-view="loja" hidden>
 <style>
-.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:32px;counter-reset:f}
-.flow div{border-top:2px solid #f6e7cf55;padding-top:12px;font-size:15px;color:#f6e7cfd0;counter-increment:f}
-.flow b{display:block;color:var(--cream);font-size:16px}
-.flow b::before{content:counter(f) ". "}
-@media(max-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .shop .wrap{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:32px;align-items:start}
 .shop h2{font-size:clamp(22px,2.4vw,28px);margin:0 0 16px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 18px}
@@ -248,8 +243,7 @@ video::-webkit-media-controls,video::-webkit-media-controls-start-playback-butto
 </style>
 <div class="band rust"><div class="wrap">
   <h1>Loja</h1>
-  <p class="lead" style="margin-top:14px">Coffee bags de especialidade e cold brew. Faça o pedido aqui; confirmamos por WhatsApp e só depois paga, por transferência bancária.</p>
-  <div class="flow"><div><b>Pedido</b>Escolha o café, a moagem e como recebe.</div><div><b>Confirmação</b>Confirmamos o sábado de levantamento ou o envio.</div><div><b>Pagamento</b>Transferência bancária para a conta da Dio's.</div><div><b>Café</b>Moído na hora e pronto no dia combinado.</div></div>
+  <p class="lead" style="margin-top:14px">Coffee bags de especialidade e cold brew. Faça o pedido aqui!</p>
 </div></div>
 <div class="band paper shop"><div class="wrap">
   <div>
@@ -259,31 +253,158 @@ video::-webkit-media-controls,video::-webkit-media-controls-start-playback-butto
     <h2 style="margin-top:44px" id="loja-cold">Cold brew</h2>
     <div class="prods" id="g-cb"></div>
     <div class="faq">
-      <div><h3>Levantamento</h3><p id="faq-lev">No Mercado da Vila, num dos sábados confirmados, ou em Cascais com aviso prévio. Confirmamos por WhatsApp antes.</p></div>
+      <div><h3>Levantamento</h3><p id="faq-lev">No Mercado da Vila, num dos sábados confirmados, ou em Cascais com aviso prévio.</p></div>
       <div><h3>Entrega</h3><p id="faq-ent"></p></div>
-      <div><h3>Pagamento</h3><p>Transferência bancária depois da confirmação. Enviamos os dados da conta por WhatsApp; o pedido segue quando o pagamento entra.</p></div>
+      <div><h3>Pagamento</h3><p>Paga logo na encomenda, com cartão, Apple Pay ou Google Pay. Recebe a confirmação por email.</p></div>
     </div>
   </div>
   <aside class="order" id="loja-pedido" aria-labelledby="ped-t">
     <h2 id="ped-t">O meu pedido</h2>
     <div id="lines"></div>
-    <div class="seg" role="radiogroup" aria-label="Como recebe">
-      <label><input type="radio" name="modo" value="mercado" checked><b>Mercado</b>Sábado</label>
-      <label><input type="radio" name="modo" value="cascais"><b>Cascais</b>Combinar</label>
-      <label><input type="radio" name="modo" value="casa"><b>Entrega</b>Em casa</label>
-    </div>
-    <div id="m-lev"><label class="fl" for="f-sab">Sábado</label><select id="f-sab"></select></div>
-    <div id="m-cas" hidden><label class="fl" for="f-dia">Dia para levantar em Cascais</label><input type="date" id="f-dia"><p class="hint" id="cas-hint" style="margin-top:6px"></p></div>
-    <div id="m-ent" hidden><label class="fl" for="f-morada">Morada de entrega</label><textarea id="f-morada" autocomplete="street-address" placeholder="Rua, número, código postal, localidade"></textarea></div>
-    <div class="note" id="when" aria-live="polite"></div>
     <div class="sum" id="sum"></div>
-    <label class="fl" for="f-nome">Nome</label><input type="text" id="f-nome" autocomplete="name" placeholder="O seu nome">
-    <label class="fl" for="f-nota">Nota (opcional)</label><textarea id="f-nota" placeholder="Ex.: chego por volta das 11h"></textarea>
-    <a class="btn send" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido pelo WhatsApp</a>
-    <p class="err" id="err" aria-live="polite"></p>
-    <p class="hint">O pedido fica sujeito a confirmação. Respondemos pelo WhatsApp com a confirmação e os dados para transferência.</p>
+    <p class="hint" id="port-hint" style="margin-top:4px"></p>
+    <a class="btn send" id="send" href="#checkout" aria-disabled="true">Finalizar encomenda</a>
+    <p class="hint">Pagamento seguro com cartão, Apple Pay ou Google Pay.</p>
   </aside>
 </div></div>
+</section>
+
+<!-- ================= CHECKOUT ================= -->
+<section class="view" data-view="checkout" hidden>
+<style>
+.ck{padding-top:clamp(28px,4vw,56px)}
+.ck .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:start;max-width:1080px}
+.ck .back{display:inline-block;font-size:15px;color:var(--mute);text-decoration:none;margin-bottom:10px}
+.ck h1{font-size:clamp(28px,3.4vw,40px);margin-bottom:18px}
+.ck h2{font-size:22px;margin:30px 0 12px}
+.ck .sub{color:var(--mute);font-size:15px;margin:-6px 0 12px}
+.xlbl{text-align:center;color:var(--mute);font-size:15px;margin:0 0 10px}
+.xpay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.xp{min-height:54px;border-radius:14px;border:0;font:700 20px "DM Sans",system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;letter-spacing:-.01em}
+.xp.ap,.xp.gp{background:#000;color:#fff}
+.xp.cd{background:var(--rust);color:#fff;font-size:17px}
+.xp .g{font:800 22px Arial,sans-serif;background:conic-gradient(from -45deg,#ea4335 0 25%,#4285f4 0 50%,#34a853 0 75%,#fbbc05 0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ou{display:flex;align-items:center;gap:14px;color:var(--mute);margin:22px 0 4px;font-size:15px}
+.ou::before,.ou::after{content:"";flex:1;height:1px;background:var(--line)}
+.fld{position:relative;margin:0 0 10px}
+.fld input,.fld select,.fld textarea{width:100%;min-height:54px;font:17px "DM Sans",sans-serif;padding:22px 14px 8px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.fld textarea{min-height:76px;resize:vertical}
+.fld label{position:absolute;left:15px;top:7px;font-size:12.5px;color:var(--mute);pointer-events:none}
+.fld input[aria-invalid=true]{border-color:var(--rust);box-shadow:0 0 0 1px var(--rust)}
+.row2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px}
+.tabs2{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#e9d6b8;border-radius:16px;padding:6px;margin-bottom:12px}
+.tabs2 label{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:12px;font-weight:700;cursor:pointer}
+.tabs2 input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.tabs2 label:has(input:checked){background:#fff;box-shadow:0 1px 4px #0002}
+.tabs2 label:has(input:focus-visible),.opts label:has(input:focus-visible){outline:3px solid var(--blue)}
+.opts{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;margin-bottom:12px}
+.opts label{display:flex;align-items:center;gap:12px;padding:16px;border-top:1px solid var(--line);cursor:pointer;font-weight:600}
+.opts label:first-child{border-top:0}
+.opts label:has(input:checked){background:#fbefe6}
+.opts input{width:20px;height:20px;accent-color:var(--rust);flex:none}
+.opts .tx{flex:1}.opts small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.opts .pr{white-space:nowrap}
+.opts .more{padding:12px 16px 16px;background:#faf3ea;border-top:1px solid var(--line)}
+.opts .more .fld{margin:0}
+.badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.bdg{height:28px;min-width:44px;padding:0 7px;border-radius:5px;border:1px solid #d9d9d9;background:#fff;display:inline-flex;align-items:center;justify-content:center;font:800 italic 14px Arial,sans-serif}
+.bdg.visa{background:#1434cb;color:#fff;border-color:#1434cb}
+.bdg.mc{gap:0}.bdg.mc i{width:15px;height:15px;border-radius:50%;display:block}.bdg.mc i:first-child{background:#eb001b}.bdg.mc i:last-child{background:#f79e1b;margin-left:-6px;mix-blend-mode:multiply}
+.bdg.ap{background:#000;color:#fff;border-color:#000;font:600 14px system-ui,sans-serif}
+.bdg.gp{font:600 14px Arial,sans-serif;color:#3c4043}
+.secure{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:15px;margin:-4px 0 12px}
+.paybtn{width:100%;min-height:60px;font-size:18px;margin-top:10px}
+.ck .err{color:var(--rust);font-weight:600;min-height:1.2em;margin:10px 0 0}
+.ck .fine{color:var(--mute);font-size:14px;margin-top:10px}
+.cks{background:#fffaf3;border:1px solid var(--line);border-radius:20px;padding:20px;position:sticky;top:100px}
+.cks summary{display:none}
+.cks .it{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0}
+.cks .it .im{position:relative}
+.cks .it img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+.cks .it .n{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;border-radius:11px;background:var(--ink);color:#fff;font:700 12px "DM Sans";display:flex;align-items:center;justify-content:center;padding:0 5px}
+.cks .it small{display:block;color:var(--mute);font-size:13.5px;line-height:1.35}
+.cks .it b{font-size:15px;line-height:1.3;display:block}
+.cks .sum{border-top:1px solid var(--line);padding-top:12px}
+.cks .free{font-size:14px;color:var(--mute);margin:8px 0 0}
+@media(max-width:900px){
+ .ck .wrap{grid-template-columns:minmax(0,1fr)}
+ .cks{position:static;order:-1;padding:0;border:0;background:transparent}
+ .cks summary{display:flex;justify-content:space-between;align-items:center;list-style:none;cursor:pointer;padding:16px;border:1px solid var(--line);border-radius:14px;background:#fffaf3;color:var(--rust);font-weight:600}
+ .cks summary::-webkit-details-marker{display:none}
+ .cks summary b{color:var(--ink);font:800 20px Unbounded,sans-serif}
+ .cks summary span::after{content:" ⌄"}
+ .cks[open] summary span::after{content:" ⌃"}
+ .cks .in{padding:12px 4px 0}
+ .xp{font-size:18px}
+}
+.ok{max-width:640px;margin:0 auto;text-align:center}
+.ok .ic{width:76px;height:76px;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font-size:38px;background:var(--rust);color:#fff}
+.ok .ref{display:inline-block;font:800 18px Unbounded,sans-serif;background:#fffaf3;border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:6px 0 18px}
+.ok .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+</style>
+<div class="band paper ck"><div class="wrap">
+  <div>
+    <a class="back" href="#loja">← Voltar à loja</a>
+    <h1>Finalizar encomenda</h1>
+    <p class="xlbl">Pagamento expresso</p>
+    <div class="xpay">
+      <button type="button" class="xp ap" data-xpay="apple" aria-label="Pagar com Apple Pay"><svg width="17" height="20" viewBox="0 0 17 20" aria-hidden="true"><path fill="#fff" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>Pay</button>
+      <button type="button" class="xp gp" data-xpay="google" aria-label="Pagar com Google Pay"><span class="g">G</span>Pay</button>
+      <button type="button" class="xp cd" data-xpay="card">Cartão</button>
+    </div>
+    <div class="ou"><span>OU</span></div>
+
+    <h2>Contacto</h2>
+    <div class="fld"><input id="c-email" type="email" autocomplete="email" inputmode="email" placeholder=" "><label for="c-email">Email</label></div>
+    <div class="fld"><input id="c-tel" type="tel" autocomplete="tel" inputmode="tel" placeholder=" "><label for="c-tel">Telemóvel</label></div>
+
+    <h2>Entrega</h2>
+    <div class="tabs2" role="radiogroup" aria-label="Envio ou recolha">
+      <label><input type="radio" name="ent" value="envio" checked>📦 Enviar</label>
+      <label><input type="radio" name="ent" value="recolha">📍 Recolha</label>
+    </div>
+    <div id="ck-envio">
+      <div class="fld"><select id="c-pais" disabled><option>Portugal continental</option></select><label for="c-pais">País / região</label></div>
+      <div class="fld"><input id="c-nome" type="text" autocomplete="name" placeholder=" "><label for="c-nome">Nome e apelido</label></div>
+      <div class="fld"><input id="c-morada" type="text" autocomplete="street-address" placeholder=" "><label for="c-morada">Morada</label></div>
+      <div class="row2">
+        <div class="fld"><input id="c-cp" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="8" placeholder=" "><label for="c-cp">Código postal</label></div>
+        <div class="fld"><input id="c-loc" type="text" autocomplete="address-level2" placeholder=" "><label for="c-loc">Localidade</label></div>
+      </div>
+      <p class="sub" id="ck-prazo"></p>
+    </div>
+    <div id="ck-recolha" hidden>
+      <div class="fld"><input id="c-nome2" type="text" autocomplete="name" placeholder=" "><label for="c-nome2">Nome</label></div>
+      <div class="opts" role="radiogroup" aria-label="Onde levanta">
+        <label><input type="radio" name="rec" value="mercado" checked><span class="tx">Mercado da Vila, Cascais<small>Ao sábado, na banca da Dio's</small></span><span class="pr">Grátis</span></label>
+        <div class="more" id="more-mercado"><div class="fld"><select id="f-sab"></select><label for="f-sab">Sábado</label></div></div>
+        <label><input type="radio" name="rec" value="cascais"><span class="tx">Cascais<small id="cas-small"></small></span><span class="pr">Grátis</span></label>
+        <div class="more" id="more-cascais" hidden><div class="fld"><input type="date" id="f-dia"><label for="f-dia">Dia</label></div></div>
+      </div>
+    </div>
+
+    <h2>Pagamento</h2>
+    <p class="secure">🔒 Todas as transações são seguras e encriptadas.</p>
+    <div class="opts" role="radiogroup" aria-label="Forma de pagamento">
+      <label><input type="radio" name="pay" value="card" checked><span class="tx">Cartão de crédito ou débito</span><span class="badges"><span class="bdg visa">VISA</span><span class="bdg mc" aria-label="Mastercard"><i></i><i></i></span></span></label>
+      <label><input type="radio" name="pay" value="apple"><span class="tx">Apple Pay</span><span class="badges"><span class="bdg ap">Apple Pay</span></span></label>
+      <label><input type="radio" name="pay" value="google"><span class="tx">Google Pay</span><span class="badges"><span class="bdg gp">G Pay</span></span></label>
+    </div>
+    <div class="fld"><textarea id="f-nota" placeholder=" "></textarea><label for="f-nota">Nota para a Dio's (opcional)</label></div>
+    <button type="button" class="btn red paybtn" id="ck-pay">Pagar</button>
+    <p class="err" id="ck-err" role="alert" aria-live="assertive"></p>
+    <p class="fine">Pagamento processado pela SumUp. Assim que o pagamento entra, recebe a confirmação por email e nós começamos a preparar o seu café.</p>
+  </div>
+  <details class="cks" id="cks" open>
+    <summary><span>Resumo da encomenda</span><b id="ck-tot1"></b></summary>
+    <div class="in"><div id="ck-lines"></div><div class="sum" id="ck-sum"></div><p class="free" id="ck-free"></p></div>
+  </details>
+</div></div>
+</section>
+
+<!-- ================= OBRIGADO ================= -->
+<section class="view" data-view="obrigado" hidden>
+<div class="band paper"><div class="ok" id="ok" aria-live="polite"><div class="ic">☕</div><h1>A confirmar o pagamento…</h1></div></div>
 </section>
 
 <!-- ================= CARTA ================= -->
@@ -429,7 +550,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid #f6e7cf26;padding-top:16px;di
 
 <script>
 const CMS={url:'https://brisrzuvvxkkzhmhsgro.supabase.co',key:'sb_publishable_Xq7qC8tz_NJcP6-SGViiLA_yNhVHaSs',site:'dios'};
-const DEFAULTS={"sabados": [{"data": "2026-12-12", "horario": "8:00 às 14:00", "nota": ""}], "aviso": {"texto": "Coffee bags com entrega em Portugal continental · portes grátis a partir de 35 €"}, "topo": {"kick": "Mercado da Vila · Cascais", "titulo": "Café de especialidade, tirado na hora.", "texto": "Um carrinho com máquina, moinho e gira-discos. Expresso e café de filtro aos sábados no Mercado da Vila, e coffee bags para continuar em casa.", "video": {"src": "video/vinil.mp4", "poster": "video/vinil.jpg"}}, "produtos": [{"nome": "Etiópia Lalesa", "metodo": "filtro", "origem": "Gedeb, Etiópia · natural", "peso": "250 g", "preco": "17", "notas": "Uva preta, Cereja escura, Figo, Nibs de cacau", "texto": "Frutado e encorpado, com doçura de compota. Torrado para filtro.", "foto": {"src": "img/bag-etiopia.jpg"}, "preco_kg": "58"}, {"nome": "Etiópia Danche Honey", "metodo": "filtro", "origem": "Gedeb, Etiópia · hydro honey", "peso": "250 g", "preco": "19", "notas": "Manga, Ananás, Floral, Chocolate negro", "texto": "Tropical e delicado, com final de chocolate. Torrado para filtro.", "foto": {"src": "img/bag-honey.jpg"}, "preco_kg": "64"}, {"nome": "Brasil Jaguara", "metodo": "expresso", "origem": "Fazenda Jaguara, Brasil · natural", "peso": "250 g", "preco": "16", "notas": "Chocolate negro, Cereja, Amêndoa, Avelã", "texto": "Doce e reconfortante, de corpo denso. Torrado para expresso e ótimo com leite.", "foto": {"src": "img/bag-brasil.jpg"}, "preco_kg": "40"}], "coldbrew": [{"nome": "Cold brew · 1 garrafa", "meta": "Garrafa individual", "preco": "4", "foto": {"src": "img/cb-1.jpg"}}, {"nome": "Cold brew · pack 2", "meta": "2 garrafas", "preco": "8", "foto": {"src": "img/cb-2.jpg"}}, {"nome": "Cold brew · pack 4", "meta": "4 garrafas", "preco": "15", "foto": {"src": "img/cb-4.jpg"}}], "entrega": {"portes": "3.90", "gratis": "35", "prazo": "2 a 4 dias úteis depois do pagamento", "whatsapp": "351931998513", "cascais_dias": "2", "cascais_texto": "Em Cascais, em local e hora a combinar por WhatsApp."}, "carta": [{"nome": "Expresso", "descricao": "", "preco": "1.20", "destaque": ""}, {"nome": "Expresso duplo", "descricao": "", "preco": "2", "destaque": ""}, {"nome": "Macchiato", "descricao": "", "preco": "2.20", "destaque": ""}, {"nome": "Americano", "descricao": "", "preco": "3", "destaque": ""}, {"nome": "Latte", "descricao": "Leite de aveia sem custo extra", "preco": "4", "destaque": ""}, {"nome": "Café de filtro", "descricao": "A origem muda: pergunte qual está hoje no moinho", "preco": "3", "destaque": "Muda sempre"}, {"nome": "Cold brew", "descricao": "Infusão a frio de 24 horas", "preco": "4", "destaque": ""}, {"nome": "Bolo de banana", "descricao": "Com chocolate, à fatia", "preco": "2", "destaque": ""}], "mercado": {"texto": "O carrinho da Dio's está no Mercado da Vila aos sábados. Os dias e o horário variam, por isso veja aqui os próximos sábados ou confirme no Instagram antes de vir.", "video": {"src": "video/mercado.mp4", "poster": "video/mercado.jpg"}}};
+const DEFAULTS={"sabados": [{"data": "2026-12-12", "horario": "8:00 às 14:00", "nota": ""}], "aviso": {"texto": "Coffee bags com entrega em Portugal continental · portes grátis a partir de 35 €"}, "topo": {"kick": "Mercado da Vila · Cascais", "titulo": "Café de especialidade, tirado na hora.", "texto": "Um carrinho com máquina, moinho e vinil a tocar. Expresso e café de filtro aos sábados no Mercado da Vila, e coffee bags para continuar em casa.", "video": {"src": "video/vinil.mp4", "poster": "video/vinil.jpg"}}, "produtos": [{"nome": "Etiópia Lalesa", "metodo": "filtro", "origem": "Gedeb, Etiópia · natural", "peso": "250 g", "preco": "17", "notas": "Uva preta, Cereja escura, Figo, Nibs de cacau", "texto": "Frutado e encorpado, com doçura de compota. Torrado para filtro.", "foto": {"src": "img/bag-etiopia.jpg"}, "preco_kg": "58"}, {"nome": "Etiópia Danche Honey", "metodo": "filtro", "origem": "Gedeb, Etiópia · hydro honey", "peso": "250 g", "preco": "19", "notas": "Manga, Ananás, Floral, Chocolate negro", "texto": "Tropical e delicado, com final de chocolate. Torrado para filtro.", "foto": {"src": "img/bag-honey.jpg"}, "preco_kg": "64"}, {"nome": "Brasil Jaguara", "metodo": "expresso", "origem": "Fazenda Jaguara, Brasil · natural", "peso": "250 g", "preco": "16", "notas": "Chocolate negro, Cereja, Amêndoa, Avelã", "texto": "Doce e reconfortante, de corpo denso. Torrado para expresso e ótimo com leite.", "foto": {"src": "img/bag-brasil.jpg"}, "preco_kg": "40"}], "coldbrew": [{"nome": "Cold brew · 1 garrafa", "meta": "Garrafa individual", "preco": "4", "foto": {"src": "img/cb-1.jpg"}}, {"nome": "Cold brew · pack 2", "meta": "2 garrafas", "preco": "8", "foto": {"src": "img/cb-2.jpg"}}, {"nome": "Cold brew · pack 4", "meta": "4 garrafas", "preco": "15", "foto": {"src": "img/cb-4.jpg"}}], "entrega": {"portes": "5.90", "gratis": "35", "prazo": "2 a 4 dias úteis depois do pagamento", "whatsapp": "351931998513", "cascais_dias": "2", "cascais_texto": "Em Cascais, em local e hora a combinar consigo depois do pagamento."}, "carta": [{"nome": "Expresso", "descricao": "", "preco": "1.20", "destaque": ""}, {"nome": "Expresso duplo", "descricao": "", "preco": "2", "destaque": ""}, {"nome": "Macchiato", "descricao": "", "preco": "2.20", "destaque": ""}, {"nome": "Americano", "descricao": "", "preco": "3", "destaque": ""}, {"nome": "Latte", "descricao": "Leite de aveia sem custo extra", "preco": "4", "destaque": ""}, {"nome": "Café de filtro", "descricao": "A origem muda: pergunte qual está hoje no moinho", "preco": "3", "destaque": "Muda sempre"}, {"nome": "Cold brew", "descricao": "Infusão a frio de 24 horas", "preco": "4", "destaque": ""}, {"nome": "Bolo de banana", "descricao": "Com chocolate, à fatia", "preco": "2", "destaque": ""}], "mercado": {"texto": "O carrinho da Dio's está no Mercado da Vila aos sábados. Os dias e o horário variam, por isso veja aqui os próximos sábados ou confirme no Instagram antes de vir.", "video": {"src": "video/mercado.mp4", "poster": "video/mercado.jpg"}}};
 function cmsMerge(a,b){if(Array.isArray(b))return b;if(b&&typeof b==='object'&&a&&typeof a==='object'&&!Array.isArray(a)){const o={...a};for(const k in b)o[k]=cmsMerge(a[k],b[k]);return o}return b===undefined||b===null?a:b}
 async function cmsLoad(){
   try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),3000);
@@ -445,7 +566,7 @@ const num=v=>{const n=parseFloat(String(v==null?'':v).replace(',','.').replace(/
 const eur=n=>n.toFixed(2).replace('.',',')+' €';
 const src=m=>m&&(m.src||m)||'';
 const E=C.entrega||{},WA=String(E.whatsapp||'351931998513').replace(/\D/g,''),PORTES=num(E.portes),GRATIS=num(E.gratis),PRAZO=E.prazo||'';
-const CASD=Math.max(0,Math.round(num(E.cascais_dias||2))),CASTXT=E.cascais_texto||'Em Cascais, em local e hora a combinar por WhatsApp.';
+const CASD=Math.max(0,Math.round(num(E.cascais_dias||2))),CASTXT=E.cascais_texto||'Em Cascais, em local e hora a combinar consigo depois do pagamento.';
 const MINCAS=new Date();MINCAS.setHours(0,0,0,0);MINCAS.setDate(MINCAS.getDate()+CASD);
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 
@@ -476,14 +597,15 @@ const n0=SAB[0];
 $('#next').innerHTML=n0?`<div class="cal"><b>${n0.d.getDate()}</b><small>${esc(n0.d.toLocaleDateString('pt-PT',{month:'short'}).replace('.',''))}</small></div><div><h3>Próximo sábado no Mercado da Vila</h3><p>${esc(cap(longo(n0.d)))}${n0.horario?' · '+esc(n0.horario):''}</p></div><a href="#mercado">Como chegar →</a>`:`<div><h3>Próximas datas em breve</h3><p>Veja o Instagram para saber onde estamos.</p></div>`;
 
 /* ---------- abas ---------- */
-const VIEWS=['inicio','loja','carta','mercado','historia','coldbrew'];
+const VIEWS=['inicio','loja','carta','mercado','historia','coldbrew','checkout','obrigado'];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sync=()=>$$('video').forEach(v=>{const vis=!v.closest('.view').hidden;const h=v.id==='v-hero';if(!vis||(reduce&&!h))v.pause();else if(h){if(!heroUser)v.play().catch(()=>{})}else if(v.dataset.inview==='1')v.play().catch(()=>{})});
 const route=()=>{const h=location.hash.slice(1);const v=VIEWS.find(x=>h===x||h.startsWith(x+'-'))||'inicio';
   $$('.view').forEach(s=>s.hidden=s.dataset.view!==v);
   $$('.tabs a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   const t=h&&h!==v?document.getElementById(h):null;t?t.scrollIntoView():window.scrollTo(0,0);
-  const cur=$('.tabs a[aria-current]');document.title=v==='inicio'||!cur?"Dio's Coffee · Café de especialidade em Cascais":cur.textContent+" · Dio's Coffee";sync()};
+  const cur=$('.tabs a[aria-current]');document.title=v==='checkout'?"Finalizar encomenda · Dio's Coffee":v==='obrigado'?"Encomenda · Dio's Coffee":v==='inicio'||!cur?"Dio's Coffee · Café de especialidade em Cascais":cur.textContent+" · Dio's Coffee";
+  if(v==='obrigado')obrigado();sync()};
 window.addEventListener('hashchange',route);
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;v.dataset.inview=e.isIntersecting?'1':'0';const h=v.id==='v-hero';if(h&&heroUser)return;if(e.isIntersecting&&(!reduce||h)&&!v.closest('.view').hidden){if(v.preload==='none')v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.25});
 $$('video').forEach(v=>io.observe(v));
@@ -509,28 +631,96 @@ $('#carta').innerHTML=CARTA.map(x=>`<li${x.t?' class="hl"':''}><b>${esc(x.n)}${x
 $('#mini-carta').innerHTML=CARTA.slice(0,6).map(x=>`<li><span>${esc(x.n)}</span><span>${eur(x.p)}</span></li>`).join('');
 
 /* ---------- pedido ---------- */
-$('#f-sab').innerHTML=SAB.length?SAB.map((s,i)=>`<option value="${i}">${esc(cap(longo(s.d)))}${s.horario?' · '+esc(s.horario):''}</option>`).join(''):'<option value="">Sem sábados confirmados</option>';
+const FN=CMS.url+'/functions/v1/dios-encomenda';
 let cart=[];try{cart=JSON.parse(localStorage.getItem('dios-pedido5')||'[]').filter(it=>P.some(p=>p.id===it.id&&p.nome===it.nome))}catch(e){cart=[]}
 const save=()=>{try{localStorage.setItem('dios-pedido5',JSON.stringify(cart))}catch(e){}};
+let CK={};try{CK=JSON.parse(localStorage.getItem('dios-ck')||'{}')}catch(e){CK={}}
+const ckSave=()=>{try{localStorage.setItem('dios-ck',JSON.stringify(CK))}catch(e){}};
+const subt=()=>cart.reduce((a,it)=>{const x=P.find(p=>p.id===it.id);return a+unit(x,it.s)*it.q},0);
+const ent=()=>$('input[name=ent]:checked').value, rec=()=>$('input[name=rec]:checked').value;
+const portesDe=sub=>ent()==='envio'&&cart.length?(GRATIS>0&&sub>=GRATIS?0:PORTES):0;
+$('#f-sab').innerHTML=SAB.length?SAB.map(s=>`<option value="${esc(String(s.data).slice(0,10))}">${esc(cap(longo(s.d)))}${s.horario?' · '+esc(s.horario):''}</option>`).join(''):'<option value="">Sem sábados confirmados</option>';
+$('#f-dia').min=iso(MINCAS);
+$('#cas-small').textContent=`Local e hora a combinar. Primeiro dia possível: ${longo(MINCAS)}`;
+$('#ck-prazo').textContent=`Enviamos ${PRAZO}. Portes ${eur(PORTES)}, grátis a partir de ${eur(GRATIS)}.`;
 const render=()=>{
-  let sub=0,c=0;
-  $('#lines').innerHTML=cart.length?cart.map((it,i)=>{const x=P.find(p=>p.id===it.id);const u=unit(x,it.s);sub+=u*it.q;c+=it.q;return `<div class="line"><span>${esc(x.nome)}${it.s?` · ${esc(it.s)}`:''}</span><span class="p">${eur(u*it.q)}</span>${it.m?`<small>${esc(it.m)}</small>`:''}<span class="q"><button type="button" data-q="${i}" data-d="-1" aria-label="Menos ${esc(x.nome)}">−</button><b>${it.q}</b><button type="button" data-q="${i}" data-d="1" aria-label="Mais ${esc(x.nome)}">+</button></span></div>`}).join(''):'<p class="empty">Ainda vazio. Escolha um café e carregue em “Adicionar”.</p>';
-  const modo=$('input[name=modo]:checked').value,casa=modo==='casa',cas=modo==='cascais',mer=modo==='mercado';
-  const port=casa&&cart.length?(sub>=GRATIS?0:PORTES):0,tot=sub+port;
-  $('#m-lev').hidden=!mer;$('#m-ent').hidden=!casa;$('#m-cas').hidden=!cas;
-  const s=SAB[+$('#f-sab').value];
-  const sabTxt=s?cap(longo(s.d))+(s.horario?' · '+s.horario:''):'';
-  const dv=$('#f-dia').value,dd=dv?new Date(dv+'T12:00:00'):null,diaOk=dd&&dd>=MINCAS;
-  const casTxt=diaOk?cap(longo(dd)):'';
-  $('#when').innerHTML=casa?`<b>Entrega em casa</b>Enviamos ${esc(PRAZO)}. Recebe a confirmação e os dados para transferência por WhatsApp.`:cas?`<b>Levantar em Cascais${casTxt?': '+esc(casTxt):''}</b>${esc(CASTXT)} Avise com ${CASD} dias de antecedência.`:(s?`<b>Levantar: ${esc(sabTxt)}</b>No Mercado da Vila. Confirmamos por WhatsApp e enviamos os dados para transferência.`:`<b>Sem sábados confirmados</b>Escolha levantar em Cascais ou entrega em casa.`);
-  $('#sum').innerHTML=`<span>Subtotal</span><span>${eur(sub)}</span>${casa?`<span>Portes${port===0&&cart.length?' (grátis)':''}</span><span>${eur(port)}</span>`:''}<span class="t">Total</span><span class="t">${eur(tot)}</span>`;
+  let c=0;const sub=subt();
+  $('#lines').innerHTML=cart.length?cart.map((it,i)=>{const x=P.find(p=>p.id===it.id);const u=unit(x,it.s);c+=it.q;return `<div class="line"><span>${esc(x.nome)}${it.s?` · ${esc(it.s)}`:''}</span><span class="p">${eur(u*it.q)}</span>${it.m?`<small>${esc(it.m)}</small>`:''}<span class="q"><button type="button" data-q="${i}" data-d="-1" aria-label="Menos ${esc(x.nome)}">−</button><b>${it.q}</b><button type="button" data-q="${i}" data-d="1" aria-label="Mais ${esc(x.nome)}">+</button></span></div>`}).join(''):'<p class="empty">Ainda vazio. Escolha um café e carregue em “Adicionar”.</p>';
+  $('#sum').innerHTML=`<span class="t">Subtotal</span><span class="t">${eur(sub)}</span>`;
+  $('#port-hint').textContent=cart.length?(GRATIS>0&&sub<GRATIS?`Faltam ${eur(GRATIS-sub)} para portes grátis no envio. Levantar no Mercado ou em Cascais é sempre grátis.`:'Portes grátis no envio. Levantar no Mercado ou em Cascais também é grátis.'):'';
+  $('#send').setAttribute('aria-disabled',cart.length?'false':'true');
   $('#ccount').textContent=c;
-  const nome=$('#f-nome').value.trim(),nota=$('#f-nota').value.trim(),mor=$('#f-morada').value.trim();
-  let falta='';if(!cart.length)falta='Junte pelo menos um produto.';else if(!nome)falta='Escreva o seu nome.';else if(casa&&mor.length<8)falta='Escreva a morada de entrega.';else if(mer&&!s)falta='Não há sábados confirmados: escolha Cascais ou entrega.';else if(cas&&!dv)falta='Escolha o dia para levantar em Cascais.';else if(cas&&!diaOk)falta=`Em Cascais, escolha um dia a partir de ${longo(MINCAS)} (${CASD} dias de antecedência).`;
-  const b=$('#send');b.setAttribute('aria-disabled',falta?'true':'false');$('#err').textContent=cart.length?falta:'';
-  const onde=casa?`Entrega em casa: ${mor}`:cas?`Levantar em Cascais: ${casTxt} (local e hora a combinar)`:`Levantar no Mercado da Vila: ${sabTxt}`;
-  const msg=["Olá Dio's! Gostava de fazer este pedido:",...cart.map(it=>{const x=P.find(p=>p.id===it.id);return `• ${it.q}× ${x.nome}${it.s?` ${it.s}`:''}${it.m?` (${it.m})`:''} = ${eur(unit(x,it.s)*it.q)}`}),casa?`Portes: ${eur(port)}`:'',`Total: ${eur(tot)}`,onde,'Pagamento: transferência bancária após confirmação.',`Nome: ${nome}`,nota?`Nota: ${nota}`:''].filter(Boolean).join('\n');
-  b.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;save()};
+  // checkout
+  const envio=ent()==='envio',port=portesDe(sub),tot=sub+port;
+  $('#ck-envio').hidden=!envio;$('#ck-recolha').hidden=envio;
+  $('#more-mercado').hidden=rec()!=='mercado';$('#more-cascais').hidden=rec()!=='cascais';
+  $('#ck-lines').innerHTML=cart.map(it=>{const x=P.find(p=>p.id===it.id);return `<div class="it"><div class="im"><img src="${esc(x.img)}" alt="" width="56" height="56"><span class="n">${it.q}</span></div><div><b>${esc(x.nome)}</b><small>${esc([it.s,it.m].filter(Boolean).join(' · '))}</small></div><span>${eur(unit(x,it.s)*it.q)}</span></div>`}).join('')||'<p class="empty">O carrinho está vazio.</p>';
+  $('#ck-sum').innerHTML=`<span>Subtotal</span><span>${eur(sub)}</span><span>${envio?'Envio':'Recolha'}</span><span>${envio?(port?eur(port):'Grátis'):'Grátis'}</span><span class="t">Total</span><span class="t">${eur(tot)}</span>`;
+  $('#ck-free').textContent=envio&&port&&GRATIS>0?`Faltam ${eur(GRATIS-sub)} para portes grátis.`:'';
+  $('#ck-tot1').textContent=eur(tot);
+  $('#ck-pay').textContent=`Pagar ${eur(tot)}`;
+  save()};
+const F={email:'#c-email',tel:'#c-tel',nome:'#c-nome',nome2:'#c-nome2',morada:'#c-morada',cp:'#c-cp',loc:'#c-loc',nota:'#f-nota'};
+Object.entries(F).forEach(([k,sel])=>{const el=$(sel);if(CK[k])el.value=CK[k];el.addEventListener('input',()=>{CK[k]=el.value;el.removeAttribute('aria-invalid');ckSave();if(k==='nome'&&!$('#c-nome2').value)$('#c-nome2').value=el.value;if(k==='nome2'&&!$('#c-nome').value)$('#c-nome').value=el.value})});
+if(CK.ent){const r=$(`input[name=ent][value="${CK.ent}"]`);if(r)r.checked=true}
+$('#c-cp').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,7);e.target.value=d.length>4?d.slice(0,4)+' '+d.slice(4):d});
+const validar=()=>{
+  const v=k=>$(F[k]).value.trim();let el=null,msg='';
+  const bad=(k,m)=>{if(!el){el=$(F[k]);msg=m}$(F[k]).setAttribute('aria-invalid','true')};
+  if(!cart.length)return {msg:'O carrinho está vazio. Volte à loja e escolha um café.'};
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')))bad('email','Escreva o seu email.');
+  if(v('tel').replace(/\D/g,'').length<9)bad('tel','Escreva o seu telemóvel.');
+  if(ent()==='envio'){
+    if(v('nome').length<2)bad('nome','Escreva o nome para o envio.');
+    if(v('morada').length<5)bad('morada','Escreva a morada.');
+    if(!/^\d{4} ?\d{3}$/.test(v('cp')))bad('cp','O código postal tem 7 números.');
+    if(v('loc').length<2)bad('loc','Escreva a localidade.');
+  }else{
+    if(v('nome2').length<2)bad('nome2','Escreva o seu nome.');
+    if(rec()==='mercado'&&!$('#f-sab').value&&!msg){el=$('#f-sab');msg='Não há sábados confirmados. Escolha Cascais ou envio.'}
+    if(rec()==='cascais'){const dv=$('#f-dia').value;if(!dv||new Date(dv+'T12:00:00')<MINCAS){if(!el){el=$('#f-dia');msg=`Escolha um dia a partir de ${longo(MINCAS)}.`}}}
+  }
+  return el?{el,msg}:null};
+const pagar=async(metodo)=>{
+  const err=$('#ck-err');err.textContent='';
+  const v=validar();
+  if(v){err.textContent=metodo&&metodo!=='card'?`Para pagar com ${metodo==='apple'?'Apple Pay':'Google Pay'}, complete primeiro o contacto e a entrega. ${v.msg}`:v.msg;if(v.el){v.el.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>v.el.focus({preventScroll:true}),350)}return}
+  const b=$('#ck-pay'),xs=$$('[data-xpay]');b.setAttribute('aria-disabled','true');xs.forEach(x=>x.disabled=true);const old=b.textContent;b.textContent='A abrir o pagamento…';
+  const envio=ent()==='envio',val=k=>$(F[k]).value.trim();
+  const body={acao:'criar',itens:cart.map(it=>({id:it.id,nome:it.nome,q:it.q,s:it.s,m:it.m})),email:val('email'),telemovel:val('tel'),nome:envio?val('nome'):val('nome2'),nota:val('nota'),
+    modo:envio?'envio':rec(),morada:val('morada'),cp:val('cp').replace(' ','-'),localidade:val('loc'),sabado:$('#f-sab').value,dia:$('#f-dia').value};
+  try{
+    const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:CMS.key},body:JSON.stringify(body)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.pagar)throw new Error(j.erro||'O pagamento não abriu. Tente de novo.');
+    try{localStorage.setItem('dios-ultima',j.ref)}catch(e){}
+    location.href=j.pagar;
+  }catch(e){err.textContent=e.message||'Sem ligação. Tente de novo.';b.removeAttribute('aria-disabled');xs.forEach(x=>x.disabled=false);b.textContent=old}
+};
+$('#ck-pay').addEventListener('click',()=>pagar($('input[name=pay]:checked').value));
+$$('[data-xpay]').forEach(x=>x.addEventListener('click',()=>{const r=$(`input[name=pay][value="${x.dataset.xpay}"]`);if(r)r.checked=true;pagar(x.dataset.xpay)}));
+$$('input[name=ent]').forEach(r=>r.addEventListener('change',()=>{CK.ent=ent();ckSave();render()}));
+$$('input[name=rec]').forEach(r=>r.addEventListener('change',render));
+['#f-sab','#f-dia'].forEach(s=>$(s).addEventListener('input',render));
+if(matchMedia('(max-width:900px)').matches)$('#cks').open=false;
+/* página depois do pagamento */
+const obrigado=async()=>{
+  const ref=(new URLSearchParams(location.search).get('enc')||(()=>{try{return localStorage.getItem('dios-ultima')}catch(e){return ''}})()||'').toUpperCase();
+  const box=$('#ok');
+  if(!/^DIO-[A-Z0-9]{6}$/.test(ref)){box.innerHTML='<div class="ic">☕</div><h1>Sem encomenda para mostrar</h1><div class="acts"><a class="btn red" href="#loja">Ir à loja</a></div>';return}
+  let j=null;
+  for(let i=0;i<4;i++){
+    try{const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:CMS.key},body:JSON.stringify({acao:'estado',ref})});j=await r.json()}catch(e){j=null}
+    if(j&&j.estado&&j.estado!=='aguarda_pagamento')break;
+    await new Promise(r=>setTimeout(r,2500));
+  }
+  if(j&&['pago','enviado','entregue'].includes(j.estado)){
+    cart=[];save();render();try{localStorage.removeItem('dios-ultima')}catch(e){}
+    box.innerHTML=`<div class="ic">✓</div><h1>Obrigado${j.nome?', '+esc(j.nome):''}!</h1><p class="lead" style="margin:14px auto 6px">Recebemos o pagamento de ${eur(j.total)}. ${j.modo==='envio'?'Vamos moer o seu café e enviar nos próximos dias úteis.':'O seu café fica pronto para levantar no dia escolhido.'} Enviámos a confirmação para o seu email.</p><span class="ref">${esc(j.ref)}</span><div class="acts"><a class="btn red" href="#inicio">Voltar ao início</a><a class="btn" href="https://instagram.com/dioscoffeee" target="_blank" rel="noopener">Seguir no Instagram</a></div>`;
+  }else{
+    box.innerHTML=`<div class="ic">!</div><h1>O pagamento não foi concluído</h1><p class="lead" style="margin:14px auto">A sua encomenda ${esc(ref)} ainda não está paga. Pode tentar outra vez, o carrinho continua guardado.</p><div class="acts">${j&&j.pagar?`<a class="btn red" href="${esc(j.pagar)}">Tentar pagar outra vez</a>`:''}<a class="btn" href="#checkout">Voltar ao carrinho</a></div>`;
+  }
+};
 document.addEventListener('click',e=>{
   const sz=e.target.closest('[data-sz]');
   if(sz){const id=sz.dataset.sz,x=P.find(p=>p.id===id);SZ[id]=sz.dataset.v;document.querySelectorAll(`[data-sz="${id}"]`).forEach(b=>b.setAttribute('aria-pressed',b===sz));document.getElementById('pr-'+id).innerHTML=`${eur(unit(x,SZ[id]))}<small>${esc(SZ[id])}</small>`;return}
@@ -540,9 +730,6 @@ document.addEventListener('click',e=>{
   if(a){const id=a.dataset.add,x=P.find(p=>p.id===id),sel=document.getElementById('m-'+id),m=sel?sel.value:'',q=+document.getElementById('q-'+id).textContent;const s=x.cat==='bag'?(SZ[id]||'250 g'):'';const ex=cart.find(it=>it.id===id&&it.m===m&&(it.s||'')===s);ex?ex.q+=q:cart.push({id,nome:x.nome,m,q,s});render();a.textContent='Adicionado ✓';setTimeout(()=>a.textContent='Adicionar',1400);return}
   const q=e.target.closest('[data-q]');
   if(q){const i=+q.dataset.q;cart[i].q+=+q.dataset.d;if(cart[i].q<1)cart.splice(i,1);render()}});
-$$('input[name=modo]').forEach(r=>r.addEventListener('change',render));
-$('#f-dia').min=iso(MINCAS);$('#cas-hint').textContent=`Avise com ${CASD} dias de antecedência: o primeiro dia possível é ${longo(MINCAS)}.`;
-['#f-nome','#f-nota','#f-morada','#f-sab','#f-dia'].forEach(s=>$(s).addEventListener('input',render));
 render();route();
 $('#yr').textContent=new Date().getFullYear();
 }
