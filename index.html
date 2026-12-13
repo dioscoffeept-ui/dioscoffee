@@ -67,6 +67,14 @@ p{margin:0 0 1em}a{color:inherit}img,video{max-width:100%;display:block}
 .nowrap{white-space:nowrap}.view[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+#ck-cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:90;max-width:520px;margin:0 auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:0 18px 50px #1d0f0a40;font:15px/1.5 "DM Sans",sans-serif}
+#ck-cookies b{font:700 16px Unbounded,sans-serif;display:block;margin-bottom:4px}
+#ck-cookies p{margin:0 0 14px;color:var(--mute)}
+#ck-cookies .r{display:flex;gap:10px;flex-wrap:wrap}
+#ck-cookies .btn{flex:1 1 140px;min-height:46px;font-size:15px;padding:8px 16px}
+#ck-cookies .btn.red{background:var(--rust);border-color:var(--rust);color:#fff}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="logo" viewBox="0 0 1145 599" fill="currentColor"><path d="M695.529,545.946l-11.356,0c-3.892,-12.133 -13.847,-20.381 -27.228,-20.381c-17.111,0 -30.181,13.536 -30.181,30.961c0,17.578 13.222,31.114 30.028,31.114c13.533,0 23.334,-8.245 27.223,-20.225l11.67,0c-4.514,18.045 -19.914,30.65 -38.892,30.65c-22.872,0 -41.698,-18.67 -41.698,-41.539c0,-22.714 18.825,-41.384 41.698,-41.384c18.978,0 34.536,12.758 38.737,30.803"/><path d="M756.035,587.484c16.647,0 29.87,-13.378 29.87,-30.959c0,-17.581 -13.222,-30.806 -29.87,-30.806c-16.8,0 -29.87,13.225 -29.87,30.806c0,17.734 13.07,30.959 29.87,30.959m41.539,-30.959c0,22.87 -18.978,41.539 -41.539,41.539c-22.714,0 -41.539,-18.67 -41.539,-41.539c0,-22.714 18.825,-41.384 41.539,-41.384c22.714,0 41.539,18.67 41.539,41.384"/><path d="M811.72,517.477l21.778,0l0,-38.428l41.698,0l0,10.578l-30.025,0l0,27.85l30.025,0l0,10.578l-30.025,0l0,67.676l-11.672,0l0,-67.676l-21.778,0l0,-10.578Z"/><path d="M885.142,517.477l21.778,0l0,-38.428l41.698,0l0,10.578l-30.025,0l0,27.85l30.025,0l0,10.578l-30.025,0l0,67.676l-11.672,0l0,-67.676l-21.778,0l0,-10.578Z"/><path d="M999.792,587.796c15.403,0 27.848,-11.514 29.714,-26.914l-59.584,0c2.022,15.4 14.467,26.914 29.87,26.914m29.714,-36.095c-2.178,-15.089 -14.47,-26.289 -29.714,-26.289c-15.247,0 -27.692,11.2 -29.87,26.289l59.584,0Zm11.825,4.825c0,22.87 -18.828,41.539 -41.539,41.539c-22.714,0 -41.539,-18.67 -41.539,-41.539c0,-22.714 18.825,-41.384 41.539,-41.384c22.711,0 41.539,18.67 41.539,41.384"/><path d="M1102.612,587.796c15.403,0 27.848,-11.514 29.717,-26.914l-59.587,0c2.022,15.4 14.467,26.914 29.87,26.914m29.717,-36.095c-2.178,-15.089 -14.47,-26.289 -29.717,-26.289c-15.247,0 -27.692,11.2 -29.87,26.289l59.587,0Zm11.822,4.825c0,22.87 -18.825,41.539 -41.539,41.539c-22.714,0 -41.539,-18.67 -41.539,-41.539c0,-22.714 18.825,-41.384 41.539,-41.384c22.714,0 41.539,18.67 41.539,41.384"/><path d="M1056.001,226.312l0,43.07l86.572,0l0,150.749l-189.373,0l0,-64.608l86.569,0l0,-43.07l-86.569,0l0,-88.831l102.9,-108.02l86.474,0l0,110.71l-86.572,0Z"/><rect x="341.818" y="226.311" width="146.087" height="193.819"/><rect x="863.945" y="0" width="54.107" height="199.201"/><path d="M497.902,115.701c0,-46.116 -37.386,-83.502 -83.502,-83.502c-46.116,0 -83.502,37.386 -83.502,83.502c0,46.116 37.386,83.502 83.502,83.502c46.116,0 83.502,-37.386 83.502,-83.502"/><path d="M674.491,340.774c-40.036,0 -72.49,-32.457 -72.49,-72.49c0,-40.036 32.454,-72.492 72.49,-72.492c40.036,0 72.49,32.457 72.49,72.492c0,40.033 -32.454,72.49 -72.49,72.49m-154.122,81.632l308.244,0l0,-308.247l-308.244,0l0,308.247Z"/><path d="M168.641,340.774l-87.12,0l0,-141.571l87.12,0l0,141.571Zm27.343,-313.664l-195.983,0l0,393.02l284.561,0l24.791,-150.14l-113.369,-242.88Z"/></symbol></defs></svg>
@@ -535,6 +543,8 @@ video::-webkit-media-controls,video::-webkit-media-controls-start-playback-butto
   <p>Nome, email, telemóvel e, quando pede envio, a morada. Guardamos também as encomendas que fez. Os pagamentos são feitos pela SumUp e nós nunca vemos nem guardamos os dados do seu cartão.</p>
   <h2 style="font-size:22px;margin:28px 0 8px">Para que usamos</h2>
   <p>Para preparar e entregar as encomendas, enviar a confirmação e falar consigo sobre o pedido. Só enviamos novidades se escolher recebê-las, e pode deixar de as receber quando quiser na sua conta.</p>
+  <h2 style="font-size:22px;margin:28px 0 8px">Cookies e estatísticas</h2>
+  <p>Se aceitar os cookies, usamos o Google Analytics e o Microsoft Clarity para ver, de forma anónima, que páginas são visitadas, quanto tempo as pessoas ficam e onde clicam. Assim conseguimos melhorar o site. Não vemos o seu nome nem o que escreve nos campos. Se recusar, nada disto é ativado. Pode mudar a sua escolha em qualquer momento no link Cookies, no fundo da página.</p>
   <h2 style="font-size:22px;margin:28px 0 8px">Os seus direitos</h2>
   <p>Pode ver e corrigir os seus dados na sua conta. Para apagar a conta ou pedir uma cópia dos seus dados, escreva para dioscoffeept@gmail.com e tratamos do pedido.</p>
   <p class="fine">Responsável: Dio's Coffee, Cascais.</p>
@@ -679,7 +689,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid #f6e7cf26;padding-top:16px;di
   <svg class="lg" viewBox="0 0 1145 599" aria-label="Dio's Coffee"><use href="#logo"/></svg>
   <ul><li><a href="#loja">Loja</a></li><li><a href="#carta">Carta</a></li><li><a href="#mercado">Mercado da Vila</a></li><li><a href="#historia">História</a></li><li>Instagram <a href="https://instagram.com/dioscoffeee" target="_blank" rel="noopener">@dioscoffeee</a></li><li>WhatsApp <a class="nowrap" href="https://wa.me/351931998513" target="_blank" rel="noopener">931 998 513</a></li></ul>
   <a class="btn cream" href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener">Livro de Reclamações</a>
-  <div class="fine"><span>© <span id="yr">2026</span> Dio's Coffee · Cascais · <a href="#privacidade">Privacidade</a> · <a href="#conta">A minha conta</a></span><span><a href="https://diostock.pt/gestao/?site=dios">Área de gestão</a> · Site por Dio'Stock</span></div>
+  <div class="fine"><span>© <span id="yr">2026</span> Dio's Coffee · Cascais · <a href="#privacidade">Privacidade</a> · <a href="#cookies" onclick="event.preventDefault();window.diosCookies&&diosCookies()">Cookies</a> · <a href="#conta">A minha conta</a></span><span><a href="https://diostock.pt/gestao/?site=dios">Área de gestão</a> · Site por Dio'Stock</span></div>
 </div></footer>
 
 <script>
@@ -739,7 +749,7 @@ const route=()=>{const h=location.hash.slice(1);const v=VIEWS.find(x=>h===x||h.s
   $$('.tabs a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   const t=h&&h!==v?document.getElementById(h):null;t?t.scrollIntoView():window.scrollTo(0,0);
   const cur=$('.tabs a[aria-current]');document.title=v==='checkout'?"Finalizar encomenda · Dio's Coffee":v==='obrigado'?"Encomenda · Dio's Coffee":v==='conta'?"A minha conta · Dio's Coffee":v==='inicio'||!cur?"Dio's Coffee · Café de especialidade em Cascais":cur.textContent+" · Dio's Coffee";
-  if(v==='obrigado')obrigado();if(v==='conta')contaVer();sync()};
+  if(v==='obrigado')obrigado();if(v==='conta')contaVer();if(v==='checkout'&&cart.length)window.diosTrack&&diosTrack('begin_checkout',{currency:'EUR',items:cart.map(it=>({item_id:it.id,item_name:it.nome,quantity:it.q}))});sync();setTimeout(()=>window.diosPV&&diosPV(),0)};
 window.addEventListener('hashchange',route);
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;v.dataset.inview=e.isIntersecting?'1':'0';const h=v.id==='v-hero';if(h&&heroUser)return;if(e.isIntersecting&&(!reduce||h)&&!v.closest('.view').hidden){if(v.preload==='none')v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.25});
 $$('video').forEach(v=>io.observe(v));
@@ -837,7 +847,8 @@ const pagar=async(metodo)=>{
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.pagar)throw new Error(j.erro||'O pagamento não abriu. Tente de novo.');
     try{localStorage.setItem('dios-ultima',j.ref)}catch(e){}
-    location.href=j.pagar;
+    window.diosTrack&&diosTrack('add_payment_info',{currency:'EUR',payment_type:metodo||'card'});
+    setTimeout(()=>location.href=j.pagar,250);
   }catch(e){err.textContent=e.message||'Sem ligação. Tente de novo.';b.removeAttribute('aria-disabled');xs.forEach(x=>x.disabled=false);b.textContent=old}
 };
 $('#ck-pay').addEventListener('click',()=>pagar($('input[name=pay]:checked').value));
@@ -904,6 +915,7 @@ const obrigado=async()=>{
     await new Promise(r=>setTimeout(r,2500));
   }
   if(j&&['pago','enviado','entregue'].includes(j.estado)){
+    const vend=(()=>{try{return localStorage.getItem('dios-vend')}catch(e){return ''}})();if(vend!==j.ref){window.diosTrack&&diosTrack('purchase',{transaction_id:j.ref,currency:'EUR',value:+j.total});try{localStorage.setItem('dios-vend',j.ref)}catch(e){}}
     cart=[];save();render();try{localStorage.removeItem('dios-ultima')}catch(e){}
     box.innerHTML=`<div class="ic">✓</div><h1>Obrigado${j.nome?', '+esc(j.nome):''}!</h1><p class="lead" style="margin:14px auto 6px">Recebemos o pagamento de ${eur(j.total)}. ${j.modo==='envio'?'Vamos moer o seu café e enviar nos próximos dias úteis.':'O seu café fica pronto para levantar no dia escolhido.'} Enviámos a confirmação para o seu email.</p><span class="ref">${esc(j.ref)}</span><div class="acts"><a class="btn red" href="#inicio">Voltar ao início</a><a class="btn" href="https://instagram.com/dioscoffeee" target="_blank" rel="noopener">Seguir no Instagram</a></div>${TOK?'':'<p class="fine" style="margin-top:18px">Quer ver esta e as próximas encomendas num só sítio? <a href="#conta">Entre na sua conta</a> com o mesmo email.</p>'}`;
   }else{
@@ -916,12 +928,36 @@ document.addEventListener('click',e=>{
   const qd=e.target.closest('[data-qd]');
   if(qd){const o=document.getElementById('q-'+qd.dataset.qd);o.textContent=Math.max(1,(+o.textContent)+(+qd.dataset.v));return}
   const a=e.target.closest('[data-add]');
-  if(a){const id=a.dataset.add,x=P.find(p=>p.id===id),sel=document.getElementById('m-'+id),m=sel?sel.value:'',q=+document.getElementById('q-'+id).textContent;const s=x.cat==='bag'?(SZ[id]||'250 g'):'';const ex=cart.find(it=>it.id===id&&it.m===m&&(it.s||'')===s);ex?ex.q+=q:cart.push({id,nome:x.nome,m,q,s});render();a.textContent='Adicionado ✓';setTimeout(()=>a.textContent='Adicionar',1400);return}
+  if(a){const id=a.dataset.add,x=P.find(p=>p.id===id),sel=document.getElementById('m-'+id),m=sel?sel.value:'',q=+document.getElementById('q-'+id).textContent;const s=x.cat==='bag'?(SZ[id]||'250 g'):'';const ex=cart.find(it=>it.id===id&&it.m===m&&(it.s||'')===s);ex?ex.q+=q:cart.push({id,nome:x.nome,m,q,s});render();window.diosTrack&&diosTrack('add_to_cart',{currency:'EUR',value:+(unit(x,s||SZ[id])*q).toFixed(2),items:[{item_id:id,item_name:x.nome,item_variant:s||undefined,quantity:q}]});a.textContent='Adicionado ✓';setTimeout(()=>a.textContent='Adicionar',1400);return}
   const q=e.target.closest('[data-q]');
   if(q){const i=+q.dataset.q;cart[i].q+=+q.dataset.d;if(cart[i].q<1)cart.splice(i,1);render()}});
 render();route();
 $('#yr').textContent=new Date().getFullYear();
 }
+</script>
+<div id="ck-cookies" role="dialog" aria-label="Cookies" hidden>
+<b>Cookies</b>
+<p>Usamos cookies de estatística para perceber como o site é usado e melhorar a loja. Só os ativamos se aceitar. Saiba mais na <a href="#privacidade">política de privacidade</a>.</p>
+<div class="r"><button class="btn" type="button" data-ck="nao">Recusar</button><button class="btn red" type="button" data-ck="sim">Aceitar</button></div>
+</div>
+<script>
+/* ---------- estatísticas (só com consentimento) ---------- */
+(()=>{
+const GA='G-K6HV59FTZL',CL='zsk3graxux',K='dios-cookies';
+let on=false;
+const get=()=>{try{return localStorage.getItem(K)}catch(e){return null}};
+const ligar=()=>{if(on)return;on=true;
+  if(GA.startsWith('G-')){const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.appendChild(sc);
+    window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA,{send_page_view:false});window.diosPV&&window.diosPV()}
+  if(CL&&!CL.startsWith('__')){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script",CL);clarity('consent')}
+};
+const box=document.getElementById('ck-cookies');
+window.diosTrack=(ev,p)=>{if(!on)return;try{window.gtag&&gtag('event',ev,p||{});window.clarity&&clarity('event',ev)}catch(e){}};
+window.diosPV=()=>{if(!on||!window.gtag)return;gtag('event','page_view',{page_location:location.href,page_title:document.title,page_path:'/'+(location.hash.slice(1)||'inicio')})};
+window.diosCookies=()=>{box.hidden=false};
+box.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;try{localStorage.setItem(K,b.dataset.ck)}catch(x){}box.hidden=true;if(b.dataset.ck==='sim')ligar();else if(on)location.reload()});
+const v=get();if(v==='sim')ligar();else if(v!=='nao')box.hidden=false;
+})();
 </script>
 </body>
 </html>
