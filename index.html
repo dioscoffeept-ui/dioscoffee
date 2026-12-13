@@ -953,7 +953,7 @@ const ligar=()=>{if(on)return;on=true;
 };
 const box=document.getElementById('ck-cookies');
 window.diosTrack=(ev,p)=>{if(!on)return;try{window.gtag&&gtag('event',ev,p||{});window.clarity&&clarity('event',ev)}catch(e){}};
-window.diosPV=()=>{if(!on||!window.gtag)return;gtag('event','page_view',{page_location:location.href,page_title:document.title,page_path:'/'+(location.hash.slice(1)||'inicio')})};
+window.diosPV=()=>{if(!on||!window.gtag)return;const pg='/'+((location.hash.slice(1)||'inicio').split('-')[0]);gtag('event','page_view',{page_location:location.origin+pg+location.search,page_title:document.title,page_path:pg})};
 window.diosCookies=()=>{box.hidden=false};
 box.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;try{localStorage.setItem(K,b.dataset.ck)}catch(x){}box.hidden=true;if(b.dataset.ck==='sim')ligar();else if(on)location.reload()});
 const v=get();if(v==='sim')ligar();else if(v!=='nao')box.hidden=false;
