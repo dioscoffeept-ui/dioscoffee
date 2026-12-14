@@ -64,7 +64,7 @@ p{margin:0 0 1em}a{color:inherit}img,video{max-width:100%;display:block}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 @media(max-width:760px){.g3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.g2{grid-template-columns:minmax(0,1fr)}}
-.nowrap{white-space:nowrap}.view[hidden]{display:none}
+.nowrap{white-space:nowrap}.view[hidden]{display:none}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
@@ -119,13 +119,13 @@ video::-webkit-media-controls,video::-webkit-media-controls-start-playback-butto
 .vctl{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:0;background:#000a;color:#fff;font:700 15px "DM Sans";cursor:pointer}
 @media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .vid{aspect-ratio:4/5;max-height:none}.next{grid-template-columns:auto minmax(0,1fr)}.next a{grid-column:2}}
 </style>
-<div class="band dark hero"><div class="wrap">
+<div class="band dark hero" id="hero"><div class="wrap">
   <div class="media vid"><video id="v-hero" src="video/vinil.mp4" poster="video/vinil.jpg" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" aria-label="Café de filtro a ser servido no carrinho Dio's, com um vinil a rodar"></video><button class="vctl" type="button" data-toggle="v-hero" aria-label="Pausar vídeo">❚❚</button></div>
   <div>
     <p class="eyebrow" id="t-kick"></p>
     <h1 id="t-tit"></h1>
     <p class="lead" id="t-txt"></p>
-    <div class="cta"><a class="btn cream" href="#carta">Ver a carta</a><a class="btn" href="#loja">Comprar café</a></div>
+    <div class="cta" id="t-cta"><a class="btn cream" href="#carta">Ver a carta</a><a class="btn" href="#loja">Comprar café</a></div>
     <div class="next" id="next"></div>
   </div>
 </div></div>
@@ -191,7 +191,7 @@ video::-webkit-media-controls,video::-webkit-media-controls-start-playback-butto
 @media(max-width:860px){.sats .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="band paper sats"><div class="wrap">
-  <div><p class="eyebrow">Mercado da Vila · Cascais</p><h2>Próximos sábados</h2><p class="lead" style="margin:16px 0 24px">Os dias variam. Estas são as datas confirmadas. Reserve o seu café para levantar num deles.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn red" href="#loja">Reservar café</a><a class="btn" href="#mercado">Como chegar</a></div></div>
+  <div><p class="eyebrow">Mercado da Vila · Cascais</p><h2>Próximos sábados</h2><p class="lead" style="margin:16px 0 24px">Os dias variam. Estas são as datas confirmadas. Reserve o seu café para levantar num deles.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn red" href="#loja" id="sat-res">Reservar café</a><a class="btn" href="#mercado">Como chegar</a></div></div>
   <ul class="satlist" id="satlist"></ul>
 </div></div>
 </section>
@@ -396,7 +396,7 @@ video::-webkit-media-controls,video::-webkit-media-controls-start-playback-butto
     <div id="ck-recolha" hidden>
       <div class="fld"><input id="c-nome2" type="text" autocomplete="name" placeholder=" "><label for="c-nome2">Nome</label></div>
       <div class="opts" role="radiogroup" aria-label="Onde levanta">
-        <label><input type="radio" name="rec" value="mercado" checked><span class="tx">Mercado da Vila, Cascais<small>Ao sábado, na banca da Dio's</small></span><span class="pr">Grátis</span></label>
+        <label id="rec-mercado"><input type="radio" name="rec" value="mercado" checked><span class="tx">Mercado da Vila, Cascais<small>Ao sábado, na banca da Dio's</small></span><span class="pr">Grátis</span></label>
         <div class="more" id="more-mercado"><div class="fld"><select id="f-sab"></select><label for="f-sab">Sábado</label></div></div>
         <label><input type="radio" name="rec" value="cascais"><span class="tx">Cascais<small id="cas-small"></small></span><span class="pr">Grátis</span></label>
         <div class="more" id="more-cascais" hidden><div class="fld"><input type="date" id="f-dia"><label for="f-dia">Dia para levantar</label></div><p class="fine" id="dia-msg" style="margin:8px 0 0" aria-live="polite"></p></div>
@@ -599,7 +599,7 @@ video::-webkit-media-controls,video::-webkit-media-controls-start-playback-butto
   <div class="media"><video id="v-mk" data-auto muted loop playsinline preload="none" aria-label="O Giovani a levar o carrinho Dio's pelas ruas de Cascais"></video></div>
 </div></div>
 <div class="band paper"><div class="wrap info">
-  <div><h3>Reservar para sábado</h3><p>Faça o pedido na loja e escolha o sábado. Confirmamos e fica separado à sua espera. <a href="#loja">Ir à loja</a></p></div>
+  <div id="info-res"><h3>Reservar para sábado</h3><p>Faça o pedido na loja e escolha o sábado. Confirmamos e fica separado à sua espera. <a href="#loja">Ir à loja</a></p></div>
   <div><h3>Eventos</h3><p>Levamos o carrinho a eventos e mercados. <a href="https://wa.me/351931998513?text=Ol%C3%A1%20Dio's!%20Queria%20falar%20sobre%20um%20evento." target="_blank" rel="noopener">Falar no WhatsApp</a></p></div>
   <div><h3>Contactos</h3><p>Instagram <a href="https://instagram.com/dioscoffeee" target="_blank" rel="noopener">@dioscoffeee</a><br>WhatsApp <a class="nowrap" href="https://wa.me/351931998513" target="_blank" rel="noopener">931 998 513</a></p></div>
 </div></div>
@@ -715,9 +715,13 @@ const MINCAS=new Date();MINCAS.setHours(0,0,0,0);MINCAS.setDate(MINCAS.getDate()
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 
 /* ---------- textos ---------- */
-const ann=$('#ann');if(C.aviso&&C.aviso.texto){ann.textContent=C.aviso.texto;ann.hidden=false}
-$('#t-kick').textContent=C.topo.kick||'';$('#t-tit').textContent=C.topo.titulo||'';$('#t-txt').textContent=C.topo.texto||'';
-const vh=$('#v-hero');{const ps=src(C.topo.video&&C.topo.video.poster),vs=src(C.topo.video);if(ps&&!vh.poster.endsWith(ps))vh.poster=ps;if(vs&&!vh.src.endsWith(vs))vh.src=vs;}
+const ann=$('#ann');if(C.aviso&&String(C.aviso.texto||'').trim()){ann.textContent=C.aviso.texto;ann.hidden=false}else{ann.hidden=true}
+const TP=C.topo||{};const tem=v=>String(v||'').trim().length>0;const vsrc=v=>v&&typeof v==='object'?String(v.src||''):String(v||'');
+[['#t-kick','kick'],['#t-tit','titulo'],['#t-txt','texto']].forEach(([s,k])=>{$(s).textContent=TP[k]||'';$(s).hidden=!tem(TP[k])});
+if(!tem(vsrc(TP.video)))$('#v-hero').closest('.media').hidden=true;
+// sem título nem vídeo publicados, o topo não aparece (fica só a lista de sábados e o resto da página)
+if(!tem(TP.titulo)&&!tem(vsrc(TP.video)))$('#hero').hidden=true;
+const vh=$('#v-hero');{const ps=src(TP.video&&TP.video.poster),vs=src(TP.video);if(ps&&!vh.poster.endsWith(ps))vh.poster=ps;if(vs&&!vh.src.endsWith(vs))vh.src=vs;}
 vh.muted=true;vh.defaultMuted=true;vh.playsInline=true;vh.setAttribute('muted','');
 let heroUser=false;const heroPlay=()=>{if(heroUser||vh.closest('.view').hidden)return;vh.muted=true;const p=vh.play();p&&p.catch(()=>{})};
 ['touchstart','pointerdown','scroll','keydown'].forEach(ev=>addEventListener(ev,heroPlay,{passive:true}));
@@ -785,6 +789,13 @@ const ckSave=()=>{try{localStorage.setItem('dios-ck',JSON.stringify(CK))}catch(e
 const subt=()=>cart.reduce((a,it)=>{const x=P.find(p=>p.id===it.id);return a+unit(x,it.s)*it.q},0);
 const ent=()=>$('input[name=ent]:checked').value, rec=()=>$('input[name=rec]:checked').value;
 const portesDe=sub=>ent()==='envio'&&cart.length?(GRATIS>0&&sub>=GRATIS?0:PORTES):0;
+if(!SAB.length){
+  // Fase 3 (14/12/2026): sem sábados futuros confirmados, não se reserva para sábado. Volta sozinho quando houver datas.
+  ['#sat-res','#info-res','#rec-mercado','#more-mercado'].forEach(s=>{const el=$(s);if(el)el.hidden=true});
+  const rc=$('input[name=rec][value=cascais]');if(rc){rc.checked=true;$('#f-dia').value=iso(MINCAS)}
+  const pl=$('#perk-lev');if(pl)pl.textContent='Em Cascais com aviso prévio. No Mercado da Vila quando houver sábados confirmados.';
+  const fl=$('#faq-lev');if(fl)fl.textContent='Em Cascais com aviso prévio. No Mercado da Vila, só quando houver sábados confirmados (veja o Instagram).';
+}
 $('#f-sab').innerHTML=SAB.length?SAB.map(s=>`<option value="${esc(String(s.data).slice(0,10))}">${s.d.getDate()} de ${esc(s.d.toLocaleDateString('pt-PT',{month:'long'}))}${s.horario?' · '+esc(s.horario):''}</option>`).join(''):'<option value="">Sem sábados confirmados</option>';
 $('#f-dia').min=iso(MINCAS);
 $('#cas-small').textContent=`Preparamos com ${CASD} dias de antecedência. Primeiro dia: ${longo(MINCAS)}`;
