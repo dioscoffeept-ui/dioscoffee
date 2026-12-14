@@ -190,7 +190,7 @@ video::-webkit-media-controls,video::-webkit-media-controls-start-playback-butto
 .satlist small{color:var(--mute);font-size:14px}
 @media(max-width:860px){.sats .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div class="band paper sats"><div class="wrap">
+<div class="band paper sats" id="sats"><div class="wrap">
   <div><p class="eyebrow">Mercado da Vila · Cascais</p><h2>Próximos sábados</h2><p class="lead" style="margin:16px 0 24px">Os dias variam. Estas são as datas confirmadas. Reserve o seu café para levantar num deles.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn red" href="#loja" id="sat-res">Reservar café</a><a class="btn" href="#mercado">Como chegar</a></div></div>
   <ul class="satlist" id="satlist"></ul>
 </div></div>
@@ -791,7 +791,8 @@ const ent=()=>$('input[name=ent]:checked').value, rec=()=>$('input[name=rec]:che
 const portesDe=sub=>ent()==='envio'&&cart.length?(GRATIS>0&&sub>=GRATIS?0:PORTES):0;
 if(!SAB.length){
   // Fase 3 (14/12/2026): sem sábados futuros confirmados, não se reserva para sábado. Volta sozinho quando houver datas.
-  ['#sat-res','#info-res','#rec-mercado','#more-mercado'].forEach(s=>{const el=$(s);if(el)el.hidden=true});
+  // sem datas, a secção "Próximos sábados" da página inicial não aparece (não convida a reservar)
+  ['#sats','#sat-res','#info-res','#rec-mercado','#more-mercado'].forEach(s=>{const el=$(s);if(el)el.hidden=true});
   const rc=$('input[name=rec][value=cascais]');if(rc){rc.checked=true;$('#f-dia').value=iso(MINCAS)}
   const pl=$('#perk-lev');if(pl)pl.textContent='Em Cascais com aviso prévio. No Mercado da Vila quando houver sábados confirmados.';
   const fl=$('#faq-lev');if(fl)fl.textContent='Em Cascais com aviso prévio. No Mercado da Vila, só quando houver sábados confirmados (veja o Instagram).';
